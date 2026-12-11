@@ -4,9 +4,11 @@ from pathlib import Path
 
 from ncid.data import DATA_PATH, ROOT, digest, read_records, validate
 from ncid.publication_check import (
+    PUBLIC_CODE,
     PUBLIC_DATA,
     PUBLIC_DOCUMENTS,
     PUBLIC_REPORTS,
+    PUBLIC_WEB,
     check_markdown,
     check_paths,
 )
@@ -38,19 +40,29 @@ def package(target: Path) -> dict:
     for name in PUBLIC_DOCUMENTS:
         source = ROOT / "docs" / name
         check_markdown(source.read_text(), name)
-        destination = dataset / "docs" / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, destination)
+        for destination_root in (dataset, space):
+            destination = destination_root / "docs" / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, destination)
     (dataset / "reports").mkdir()
     for name in PUBLIC_REPORTS:
         shutil.copy2(ROOT / "reports" / name, dataset / "reports" / name)
-    for folder in ("ncid", "web"):
-        shutil.copytree(ROOT / folder, space / folder,
-                        ignore=shutil.ignore_patterns("__pycache__", "ci", "baseline-only"))
+    for folder, names in (("ncid", PUBLIC_CODE), ("web", PUBLIC_WEB)):
+        (space / folder).mkdir()
+        for name in names:
+            shutil.copy2(ROOT / folder / name, space / folder / name)
     for folder, names in (("data", PUBLIC_DATA), ("reports", PUBLIC_REPORTS)):
         (space / folder).mkdir()
         for name in names:
             shutil.copy2(ROOT / folder / name, space / folder / name)
+    (dataset / "data").mkdir()
+    for name in PUBLIC_DATA:
+        shutil.copy2(ROOT / "data" / name, dataset / "data" / name)
+    (dataset / "ncid").mkdir()
+    for name in ("__init__.py", "data.py", "evaluate.py"):
+        shutil.copy2(ROOT / "ncid" / name, dataset / "ncid" / name)
+    for name in ("pyproject.toml", "uv.lock"):
+        shutil.copy2(ROOT / name, dataset / name)
     (space / "artifacts").mkdir()
     shutil.copy2(ROOT / "artifacts/demo.joblib", space / "artifacts/demo.joblib")
     (space / "release").mkdir()
@@ -80,6 +92,8 @@ def package(target: Path) -> dict:
                   for path in sorted(target.rglob("*")) if path.is_file()},
     }
     (target / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    from ncid.verify_release import verify
+    verify(target)
     return {"path": str(target), "files": len(manifest["files"]),
             "dataset_sha256": manifest["dataset_sha256"]}
 

@@ -10,7 +10,7 @@ A public research repository needs enough information to reproduce its results. 
 
 ## Decision
 
-Keep public decisions in numbered ADRs under `docs/architecture/`. Exclude the private operations directory and review working directories from Git, Docker build contexts, and release bundles. The packager selects public documents from an explicit list; it never copies the entire docs directory. A publication check rejects tracked private paths and Git blobs containing references to private operational documents.
+Keep public decisions in numbered ADRs under `docs/architecture/`. Exclude the private operations directory and review working directories from Git, Docker build contexts, and release bundles. The packager selects code, web assets, data, reports, and public documents from explicit lists; it never copies entire source directories. A release verifier rejects missing, extra, changed, symlinked, or private files. A publication check rejects tracked private paths and Git blobs containing references to private operational documents.
 
 Dataset messages and annotations use CC BY 4.0. Code, schemas, documentation, and the classifier head use Apache-2.0. Keep third-party model terms separate. Each release includes a dataset hash, provenance, review status, metrics, and a file manifest. A prepared bundle is not a published or working hosted release.
 

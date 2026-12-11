@@ -26,3 +26,26 @@ def test_package_matches_evaluated_artifact_and_keeps_provenance(tmp_path):
     assert manifest["publication_status"] == "prepared_not_published"
     with pytest.raises(FileExistsError):
         package(target)
+
+
+@pytest.mark.parametrize("mutation", ["changed", "extra", "missing", "symlink", "traversal"])
+def test_verifier_rejects_modified_or_unsafe_bundles(tmp_path, mutation):
+    from ncid.verify_release import verify
+    if not (ROOT / "artifacts/demo.joblib").exists():
+        pytest.skip("Generate evaluated local model artifacts before packaging")
+    target = tmp_path / "release"
+    package(target)
+    if mutation == "changed":
+        (target / "dataset/train.jsonl").write_text("changed")
+    elif mutation == "extra":
+        (target / "space/private-notes.txt").write_text("must not ship")
+    elif mutation == "missing":
+        (target / "dataset/test.jsonl").unlink()
+    elif mutation == "symlink":
+        (target / "link").symlink_to(ROOT / "AGENTS.md")
+    else:
+        manifest = json.loads((target / "manifest.json").read_text())
+        manifest["files"]["../outside"] = "0" * 64
+        (target / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError):
+        verify(target)

@@ -40,6 +40,15 @@ For a lightweight lexical-only run, omit the encoder extra and `--encoder`, and 
 
 Validation checks structural correctness and lexical leakage. It does not prove natural language quality, correct labels, semantic independence, or real-world performance. Do not interpret the tiny synthetic test as a production benchmark. No inter-annotator agreement or genuine customer evaluation has been measured.
 
+## Prepare a release bundle
+
+```sh
+uv run --no-sync python -m ncid.package_release --output release/build/pilot
+uv run --no-sync python -m ncid.verify_release release/build/pilot
+```
+
+Packaging selects public files explicitly and refuses to overwrite an existing bundle. Verification checks every listed file and rejects extra files, private paths, symlinks, and checksum changes. The dataset bundle includes the source and lock needed to reproduce the comparison. The Space bundle includes its own documentation.
+
 ## Licensing
 
 [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com) approved **Apache-2.0** for original code, configuration, documentation, and trained NCID classifier heads, and **CC BY 4.0** for original dataset messages, scenario source, and annotations on 2026-12-11. See [LICENSE](LICENSE), [data/LICENSE](data/LICENSE), [NOTICE](NOTICE), and the [decision record](docs/LICENSING-PROPOSAL.md). Schemas are code artifacts. Copies of dataset text in reports retain the data license. Third-party encoder weights and dependencies retain their own licenses.

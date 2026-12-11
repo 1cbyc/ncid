@@ -67,3 +67,15 @@ For the next version, fluent reviewers should independently annotate a shuffled 
 ## Licensing
 
 The original dataset messages, scenario source, and annotations are licensed under CC BY 4.0, approved by [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com) on 2026-12-11. Attribute “NCID: Nigerian Commerce Intent Dataset, [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com), synthetic pilot v0.1” and link https://github.com/1cbyc/ncid and https://creativecommons.org/licenses/by/4.0/; indicate changes. Code, schemas, documentation, and the NCID classifier head use Apache-2.0. See LICENSE, data/LICENSE, NOTICE, and docs/LICENSING-PROPOSAL.md for scope. Third-party models and dependencies retain their own terms.
+
+## Reproduce from the dataset bundle
+
+The Hugging Face bundle includes the original data, evaluation modules, and dependency lock, so this comparison can be rerun without access to the GitHub repository. From the downloaded bundle, with Python 3.12 and uv:
+
+```sh
+uv sync --frozen --extra encoder
+uv run --no-sync python -m ncid.data
+uv run --no-sync python -m ncid.evaluate --encoder --output reports/reproduced
+```
+
+Keep the committed reports unchanged. The command writes new measurements under `reports/reproduced` and generates a local classifier artifact. The encoder is fetched from its publisher at the pinned revision. No paid inference API is used.

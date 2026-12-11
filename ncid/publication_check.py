@@ -12,6 +12,11 @@ PUBLIC_DOCUMENTS = (
     "architecture/README.md", "architecture/adr-001-grouped-evaluation.md",
     "architecture/adr-002-public-artifacts.md", "architecture/adr-003-verification-and-release.md",
 )
+PUBLIC_CODE = (
+    "__init__.py", "app.py", "data.py", "evaluate.py", "package_release.py", "predict.py",
+    "publication_check.py", "review.py", "verify_release.py",
+)
+PUBLIC_WEB = ("index.html", "style.css", "app.js")
 PUBLIC_REPORTS = ("evaluation.json", "selection.json", "validation.json")
 PUBLIC_DATA = ("pilot.jsonl", "scenarios.tsv", "schema.json", "encoder-revision.json", "LICENSE")
 

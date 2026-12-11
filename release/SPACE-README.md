@@ -15,6 +15,6 @@ Created by [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsiso
 
 Enter invented buyer messages only. Predictions are single-label and may be wrong, especially for multiple intents or missing context. Scores are not calibrated confidence. The application does not save message text; hosting infrastructure may log request metadata.
 
-See https://github.com/1cbyc/ncid for the dataset card, annotation policy, measured results, reproducibility instructions, and applicable license terms. The demo uses a locally fitted classifier and, if selected on validation, a pinned third-party sentence encoder. It does not call paid inference APIs.
+Read the [dataset card](docs/DATASET-CARD.md), [annotation policy](docs/ANNOTATION.md), [measured results](docs/RESULTS.md), and [model card](docs/MODEL-CARD.md) in this bundle. Code and classifier terms are in [LICENSE](LICENSE); dataset terms are in [data/LICENSE](data/LICENSE). The demo uses a locally fitted classifier and, if selected on validation, a pinned third-party sentence encoder. It does not call paid inference APIs.
 
 Deployment is pending repository write access. Do not present this prepared bundle as a live Space until its build and prediction endpoint have been verified.

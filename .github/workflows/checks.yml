@@ -17,6 +17,9 @@ jobs:
       - run: uv sync --frozen --extra dev
       - run: uv run --no-sync python -m ncid.publication_check
       - run: uv run --no-sync python -m ncid.data
+      - name: Fit a lexical fixture for release tests
+        run: uv run --no-sync python -m ncid.evaluate
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync ruff check ncid tests
-      - run: uv run --no-sync python -m ncid.evaluate --output reports/ci
+      - run: uv run --no-sync python -m ncid.package_release --output release/build/ci
+      - run: uv run --no-sync python -m ncid.verify_release release/build/ci
