@@ -59,7 +59,7 @@ def package(target: Path) -> dict:
     for name in PUBLIC_DATA:
         shutil.copy2(ROOT / "data" / name, dataset / "data" / name)
     (dataset / "ncid").mkdir()
-    for name in ("__init__.py", "data.py", "evaluate.py"):
+    for name in ("__init__.py", "data.py", "evaluate.py", "review.py"):
         shutil.copy2(ROOT / "ncid" / name, dataset / "ncid" / name)
     for name in ("pyproject.toml", "uv.lock"):
         shutil.copy2(ROOT / name, dataset / name)

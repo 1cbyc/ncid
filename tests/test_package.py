@@ -49,3 +49,25 @@ def test_verifier_rejects_modified_or_unsafe_bundles(tmp_path, mutation):
         (target / "manifest.json").write_text(json.dumps(manifest))
     with pytest.raises(ValueError):
         verify(target)
+
+
+def test_dataset_bundle_can_prepare_and_validate_its_own_review(tmp_path):
+    import os
+    import subprocess
+    import sys
+
+    if not (ROOT / "artifacts/demo.joblib").exists():
+        pytest.skip("Generate evaluated local model artifacts before packaging")
+    target = tmp_path / "release"
+    package(target)
+    env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+    output = tmp_path / "private-review"
+    subprocess.run([sys.executable, "-m", "ncid.review", "--starter", "--output", str(output)],
+                   cwd=target / "dataset", env=env, check=True, capture_output=True, text=True)
+    result = subprocess.run(
+        [sys.executable, "-m", "ncid.review", "--validate-starter", str(output)],
+        cwd=target / "dataset", env=env, check=True, capture_output=True, text=True)
+    report = json.loads(result.stdout)
+    assert report["records"] == 24
+    assert report["decisions"] == {"pending": 24, "keep": 0, "change": 0, "unsure": 0}
+    assert not report["human_review_verified"]
