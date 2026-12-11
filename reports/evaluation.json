@@ -1,0 +1,5704 @@
+{
+  "dataset_sha256": "97e5c0b3ab9252279d38e0c8cf89303f76f88e148387cdd044b049a8d0faccee",
+  "validation": {
+    "records": 216,
+    "scenario_groups": 108,
+    "splits": {
+      "train": 120,
+      "test": 48,
+      "validation": 24,
+      "challenge": 24
+    },
+    "labels": {
+      "price_enquiry": 20,
+      "bargaining": 20,
+      "availability": 22,
+      "product_details": 20,
+      "delivery_enquiry": 22,
+      "purchase_intent": 22,
+      "payment_enquiry": 22,
+      "order_tracking": 20,
+      "cancellation": 18,
+      "refund_request": 22,
+      "needs_context": 16,
+      "out_of_scope": 16
+    },
+    "language_varieties": {
+      "en-NG": 108,
+      "pcm": 108
+    },
+    "human_reviewed": 0,
+    "cross_split_similarity_warnings": [],
+    "limitation": "Lexical checks do not prove semantic independence or natural language quality."
+  },
+  "selection": {
+    "selected": "minilm",
+    "validation_macro_f1": {
+      "majority": 0.012820512820512822,
+      "tfidf": 0.3341269841269841,
+      "minilm": 0.38095238095238093
+    },
+    "abstention": {
+      "threshold": 0.6,
+      "qualified": false,
+      "candidates": [
+        {
+          "threshold": 0.2,
+          "accepted": 9,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "threshold": 0.3,
+          "accepted": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.4,
+          "accepted": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.5,
+          "accepted": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.6,
+          "accepted": 0,
+          "accuracy": null
+        }
+      ],
+      "warning": "Small validation heuristic; probabilities are not calibrated."
+    },
+    "dataset_sha256": "97e5c0b3ab9252279d38e0c8cf89303f76f88e148387cdd044b049a8d0faccee",
+    "encoder": {
+      "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    }
+  },
+  "models": {
+    "majority": {
+      "validation": {
+        "accuracy": 0.08333333333333333,
+        "macro_f1": 0.012820512820512822,
+        "per_label": {
+          "availability": {
+            "precision": 0.08333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.15384615384615385,
+            "support": 2.0
+          },
+          "bargaining": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "cancellation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "delivery_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "needs_context": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "order_tracking": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "out_of_scope": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "payment_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "price_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "product_details": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "purchase_intent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "refund_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "accuracy": 0.08333333333333333,
+          "macro avg": {
+            "precision": 0.006944444444444444,
+            "recall": 0.08333333333333333,
+            "f1-score": 0.012820512820512822,
+            "support": 24.0
+          },
+          "weighted avg": {
+            "precision": 0.006944444444444444,
+            "recall": 0.08333333333333333,
+            "f1-score": 0.012820512820512822,
+            "support": 24.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_labels": [
+          "availability",
+          "bargaining",
+          "cancellation",
+          "delivery_enquiry",
+          "needs_context",
+          "order_tracking",
+          "out_of_scope",
+          "payment_enquiry",
+          "price_enquiry",
+          "product_details",
+          "purchase_intent",
+          "refund_request"
+        ],
+        "language_slices": {
+          "en-NG": {
+            "count": 12,
+            "accuracy": 0.08333333333333333,
+            "macro_f1": 0.012820512820512822
+          },
+          "pcm": {
+            "count": 12,
+            "accuracy": 0.08333333333333333,
+            "macro_f1": 0.012820512820512822
+          }
+        },
+        "selective": {
+          "threshold": 0.6,
+          "coverage": 1.0,
+          "accepted": 24,
+          "accuracy": 0.08333333333333333
+        },
+        "errors": [
+          {
+            "id": "ncid-price_enquiry-06-en-NG",
+            "text": "Send me your current price list for frozen chicken.",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-price_enquiry-06-pcm",
+            "text": "Abeg send wetin una dey charge for frozen chicken now.",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-07-en-NG",
+            "text": "My budget is ten thousand. Would you accept that?",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-07-pcm",
+            "text": "Na ten thousand I hold, you fit collect am?",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-07-en-NG",
+            "text": "What is the expiry date on the yoghurt?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-07-pcm",
+            "text": "Which day that yoghurt go expire?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-en-NG",
+            "text": "May I pick up my purchase at your shop?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-pcm",
+            "text": "I fit come your shop carry wetin I buy myself?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-01-en-NG",
+            "text": "Please reserve two green shirts for me.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-01-pcm",
+            "text": "Abeg keep two green shirt for me, I wan buy am.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-03-en-NG",
+            "text": "Do you accept payment on delivery?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-03-pcm",
+            "text": "I fit pay when una bring am?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-04-en-NG",
+            "text": "The rider has not arrived with my paid order.",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-04-pcm",
+            "text": "Rider never bring the order wey I don pay for.",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-04-en-NG",
+            "text": "I no longer need the cake. Please stop the booking.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-04-pcm",
+            "text": "I no need that cake again, abeg stop the booking.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-03-en-NG",
+            "text": "The product is faulty and I want my money back.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-03-pcm",
+            "text": "This thing no dey work, I want my money back.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-05-en-NG",
+            "text": "That will not work for me.",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-05-pcm",
+            "text": "That one no go work for me.",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-03-en-NG",
+            "text": "I repair generators. Let me know if you need my service.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-03-pcm",
+            "text": "Na generator I dey repair, hail me if you need my work.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          }
+        ],
+        "predictions": [
+          {
+            "id": "ncid-price_enquiry-06-en-NG",
+            "text": "Send me your current price list for frozen chicken.",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-price_enquiry-06-pcm",
+            "text": "Abeg send wetin una dey charge for frozen chicken now.",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-07-en-NG",
+            "text": "My budget is ten thousand. Would you accept that?",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-07-pcm",
+            "text": "Na ten thousand I hold, you fit collect am?",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-availability-01-en-NG",
+            "text": "Do you have this sandal in size forty-two?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-availability-01-pcm",
+            "text": "Size forty-two of this sandal still dey?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-07-en-NG",
+            "text": "What is the expiry date on the yoghurt?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-07-pcm",
+            "text": "Which day that yoghurt go expire?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-en-NG",
+            "text": "May I pick up my purchase at your shop?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-pcm",
+            "text": "I fit come your shop carry wetin I buy myself?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-01-en-NG",
+            "text": "Please reserve two green shirts for me.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-01-pcm",
+            "text": "Abeg keep two green shirt for me, I wan buy am.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-03-en-NG",
+            "text": "Do you accept payment on delivery?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-03-pcm",
+            "text": "I fit pay when una bring am?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-04-en-NG",
+            "text": "The rider has not arrived with my paid order.",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-04-pcm",
+            "text": "Rider never bring the order wey I don pay for.",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-04-en-NG",
+            "text": "I no longer need the cake. Please stop the booking.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-04-pcm",
+            "text": "I no need that cake again, abeg stop the booking.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-03-en-NG",
+            "text": "The product is faulty and I want my money back.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-03-pcm",
+            "text": "This thing no dey work, I want my money back.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-05-en-NG",
+            "text": "That will not work for me.",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-05-pcm",
+            "text": "That one no go work for me.",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-03-en-NG",
+            "text": "I repair generators. Let me know if you need my service.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-03-pcm",
+            "text": "Na generator I dey repair, hail me if you need my work.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          }
+        ]
+      },
+      "test": {
+        "accuracy": 0.08333333333333333,
+        "macro_f1": 0.012820512820512822,
+        "per_label": {
+          "availability": {
+            "precision": 0.08333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.15384615384615385,
+            "support": 4.0
+          },
+          "bargaining": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "cancellation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "delivery_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "needs_context": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "order_tracking": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "out_of_scope": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "payment_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "price_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "product_details": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "purchase_intent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "refund_request": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "accuracy": 0.08333333333333333,
+          "macro avg": {
+            "precision": 0.006944444444444444,
+            "recall": 0.08333333333333333,
+            "f1-score": 0.012820512820512822,
+            "support": 48.0
+          },
+          "weighted avg": {
+            "precision": 0.006944444444444444,
+            "recall": 0.08333333333333333,
+            "f1-score": 0.012820512820512822,
+            "support": 48.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_labels": [
+          "availability",
+          "bargaining",
+          "cancellation",
+          "delivery_enquiry",
+          "needs_context",
+          "order_tracking",
+          "out_of_scope",
+          "payment_enquiry",
+          "price_enquiry",
+          "product_details",
+          "purchase_intent",
+          "refund_request"
+        ],
+        "language_slices": {
+          "en-NG": {
+            "count": 24,
+            "accuracy": 0.08333333333333333,
+            "macro_f1": 0.012820512820512822
+          },
+          "pcm": {
+            "count": 24,
+            "accuracy": 0.08333333333333333,
+            "macro_f1": 0.012820512820512822
+          }
+        },
+        "selective": {
+          "threshold": 0.6,
+          "coverage": 1.0,
+          "accepted": 48,
+          "accuracy": 0.08333333333333333
+        },
+        "errors": [
+          {
+            "id": "ncid-price_enquiry-03-en-NG",
+            "text": "Is the advertised amount for one plate or the full set?",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-price_enquiry-03-pcm",
+            "text": "Na one plate get that price abi na the whole set?",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-price_enquiry-08-en-NG",
+            "text": "Does the listed shoe price include tax?",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-price_enquiry-08-pcm",
+            "text": "That shoe money wey you write, tax don join am?",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-02-en-NG",
+            "text": "I am buying six bags; can you give me a bulk discount?",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-02-pcm",
+            "text": "As I dey carry six bag, reduce the money for me small.",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-05-en-NG",
+            "text": "Please remove the extra five hundred from the total.",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-05-pcm",
+            "text": "Abeg comot that extra five hundred for the money.",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-02-en-NG",
+            "text": "What material is the bedsheet made from?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-02-pcm",
+            "text": "Na which material dem take make this bedsheet?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-08-en-NG",
+            "text": "Can the inverter power a refrigerator?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-08-pcm",
+            "text": "This inverter fit carry fridge?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-01-en-NG",
+            "text": "Do you deliver to Kubwa in Abuja?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-01-pcm",
+            "text": "Una dey bring goods reach Kubwa for Abuja?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-en-NG",
+            "text": "Will fragile plates be protected during transport?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-pcm",
+            "text": "Una go pack the breakable plate well so e no break for road?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-06-en-NG",
+            "text": "Please place an order for the medium mattress.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-06-pcm",
+            "text": "Abeg order that medium mattress for me.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-07-en-NG",
+            "text": "I accept the quote. Go ahead with the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-07-pcm",
+            "text": "I gree with the price, make una do the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-07-en-NG",
+            "text": "Will you accept a bank transfer from someone else?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-07-pcm",
+            "text": "If another person transfer for me, una go accept am?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-08-en-NG",
+            "text": "Is cash accepted at your pickup point?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-08-pcm",
+            "text": "Una dey collect cash for where person go carry goods?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-02-en-NG",
+            "text": "My order has been pending for three days. What is happening?",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-02-pcm",
+            "text": "My order don hang for three day, wetin dey happen?",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-08-en-NG",
+            "text": "You promised my parcel today. Is the rider on the way?",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-08-pcm",
+            "text": "You talk say my parcel go come today, rider don dey road?",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-03-en-NG",
+            "text": "I accidentally ordered twice. Cancel the second order.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-03-pcm",
+            "text": "I mistakenly order two times, cancel the second one.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-08-en-NG",
+            "text": "My event was postponed, so cancel the catering request.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-08-pcm",
+            "text": "Dem don shift my event, so cancel that food order.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-01-en-NG",
+            "text": "The returned blender has reached you. Please refund me.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-01-pcm",
+            "text": "The blender wey I return don reach una, abeg give me my money back.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-04-en-NG",
+            "text": "When will the approved refund enter my account?",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-04-pcm",
+            "text": "That refund wey una approve, when e go enter my account?",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-03-en-NG",
+            "text": "What about the other option?",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-03-pcm",
+            "text": "The other one nko?",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-04-en-NG",
+            "text": "I am still waiting for your answer.",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-04-pcm",
+            "text": "I still dey wait make you answer me.",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-01-en-NG",
+            "text": "Good morning, I hope you slept well.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-01-pcm",
+            "text": "Good morning, hope say you sleep well.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-05-en-NG",
+            "text": "Happy birthday to your sister.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-05-pcm",
+            "text": "Happy birthday to your sister o.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          }
+        ],
+        "predictions": [
+          {
+            "id": "ncid-price_enquiry-03-en-NG",
+            "text": "Is the advertised amount for one plate or the full set?",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-price_enquiry-03-pcm",
+            "text": "Na one plate get that price abi na the whole set?",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-price_enquiry-08-en-NG",
+            "text": "Does the listed shoe price include tax?",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-price_enquiry-08-pcm",
+            "text": "That shoe money wey you write, tax don join am?",
+            "expected": "price_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-02-en-NG",
+            "text": "I am buying six bags; can you give me a bulk discount?",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-02-pcm",
+            "text": "As I dey carry six bag, reduce the money for me small.",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-05-en-NG",
+            "text": "Please remove the extra five hundred from the total.",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-bargaining-05-pcm",
+            "text": "Abeg comot that extra five hundred for the money.",
+            "expected": "bargaining",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-availability-04-en-NG",
+            "text": "Has the black backpack sold out?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-availability-04-pcm",
+            "text": "The black backpack don finish?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-availability-05-en-NG",
+            "text": "When will the baby cereal be back in stock?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-availability-05-pcm",
+            "text": "When una go get that baby cereal again?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-02-en-NG",
+            "text": "What material is the bedsheet made from?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-02-pcm",
+            "text": "Na which material dem take make this bedsheet?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-08-en-NG",
+            "text": "Can the inverter power a refrigerator?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-product_details-08-pcm",
+            "text": "This inverter fit carry fridge?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-01-en-NG",
+            "text": "Do you deliver to Kubwa in Abuja?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-01-pcm",
+            "text": "Una dey bring goods reach Kubwa for Abuja?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-en-NG",
+            "text": "Will fragile plates be protected during transport?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-pcm",
+            "text": "Una go pack the breakable plate well so e no break for road?",
+            "expected": "delivery_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-06-en-NG",
+            "text": "Please place an order for the medium mattress.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-06-pcm",
+            "text": "Abeg order that medium mattress for me.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-07-en-NG",
+            "text": "I accept the quote. Go ahead with the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-purchase_intent-07-pcm",
+            "text": "I gree with the price, make una do the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-07-en-NG",
+            "text": "Will you accept a bank transfer from someone else?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-07-pcm",
+            "text": "If another person transfer for me, una go accept am?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-08-en-NG",
+            "text": "Is cash accepted at your pickup point?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-payment_enquiry-08-pcm",
+            "text": "Una dey collect cash for where person go carry goods?",
+            "expected": "payment_enquiry",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-02-en-NG",
+            "text": "My order has been pending for three days. What is happening?",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-02-pcm",
+            "text": "My order don hang for three day, wetin dey happen?",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-08-en-NG",
+            "text": "You promised my parcel today. Is the rider on the way?",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-order_tracking-08-pcm",
+            "text": "You talk say my parcel go come today, rider don dey road?",
+            "expected": "order_tracking",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-03-en-NG",
+            "text": "I accidentally ordered twice. Cancel the second order.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-03-pcm",
+            "text": "I mistakenly order two times, cancel the second one.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-08-en-NG",
+            "text": "My event was postponed, so cancel the catering request.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-cancellation-08-pcm",
+            "text": "Dem don shift my event, so cancel that food order.",
+            "expected": "cancellation",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-01-en-NG",
+            "text": "The returned blender has reached you. Please refund me.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-01-pcm",
+            "text": "The blender wey I return don reach una, abeg give me my money back.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-04-en-NG",
+            "text": "When will the approved refund enter my account?",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-refund_request-04-pcm",
+            "text": "That refund wey una approve, when e go enter my account?",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-03-en-NG",
+            "text": "What about the other option?",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-03-pcm",
+            "text": "The other one nko?",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-04-en-NG",
+            "text": "I am still waiting for your answer.",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-needs_context-04-pcm",
+            "text": "I still dey wait make you answer me.",
+            "expected": "needs_context",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-01-en-NG",
+            "text": "Good morning, I hope you slept well.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-01-pcm",
+            "text": "Good morning, hope say you sleep well.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-05-en-NG",
+            "text": "Happy birthday to your sister.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "en-NG",
+            "abstained": false
+          },
+          {
+            "id": "ncid-out_of_scope-05-pcm",
+            "text": "Happy birthday to your sister o.",
+            "expected": "out_of_scope",
+            "predicted": "availability",
+            "score": 1.0,
+            "language_variety": "pcm",
+            "abstained": false
+          }
+        ]
+      },
+      "challenge": {
+        "metric": "top_one_membership_not_multilabel_recall",
+        "count": 24,
+        "top_one_membership": 0.25,
+        "predictions": [
+          {
+            "id": "ncid-availability+price_enquiry-01-en-NG",
+            "labels": [
+              "availability",
+              "price_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-availability+price_enquiry-01-pcm",
+            "labels": [
+              "availability",
+              "price_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-bargaining+delivery_enquiry-01-en-NG",
+            "labels": [
+              "bargaining",
+              "delivery_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-bargaining+delivery_enquiry-01-pcm",
+            "labels": [
+              "bargaining",
+              "delivery_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-payment_enquiry+purchase_intent-01-en-NG",
+            "labels": [
+              "payment_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-payment_enquiry+purchase_intent-01-pcm",
+            "labels": [
+              "payment_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-cancellation+refund_request-01-en-NG",
+            "labels": [
+              "cancellation",
+              "refund_request"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-cancellation+refund_request-01-pcm",
+            "labels": [
+              "cancellation",
+              "refund_request"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-order_tracking+refund_request-01-en-NG",
+            "labels": [
+              "order_tracking",
+              "refund_request"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-order_tracking+refund_request-01-pcm",
+            "labels": [
+              "order_tracking",
+              "refund_request"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-availability+product_details-01-en-NG",
+            "labels": [
+              "availability",
+              "product_details"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-availability+product_details-01-pcm",
+            "labels": [
+              "availability",
+              "product_details"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-delivery_enquiry+payment_enquiry-01-en-NG",
+            "labels": [
+              "delivery_enquiry",
+              "payment_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-delivery_enquiry+payment_enquiry-01-pcm",
+            "labels": [
+              "delivery_enquiry",
+              "payment_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-price_enquiry+purchase_intent-01-en-NG",
+            "labels": [
+              "price_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-price_enquiry+purchase_intent-01-pcm",
+            "labels": [
+              "price_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-product_details+refund_request-01-en-NG",
+            "labels": [
+              "product_details",
+              "refund_request"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-product_details+refund_request-01-pcm",
+            "labels": [
+              "product_details",
+              "refund_request"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-bargaining+purchase_intent-01-en-NG",
+            "labels": [
+              "bargaining",
+              "purchase_intent"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-bargaining+purchase_intent-01-pcm",
+            "labels": [
+              "bargaining",
+              "purchase_intent"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-availability+delivery_enquiry-01-en-NG",
+            "labels": [
+              "availability",
+              "delivery_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-availability+delivery_enquiry-01-pcm",
+            "labels": [
+              "availability",
+              "delivery_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-order_tracking+payment_enquiry-01-en-NG",
+            "labels": [
+              "order_tracking",
+              "payment_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-order_tracking+payment_enquiry-01-pcm",
+            "labels": [
+              "order_tracking",
+              "payment_enquiry"
+            ],
+            "predicted": "availability"
+          }
+        ]
+      }
+    },
+    "tfidf": {
+      "validation": {
+        "accuracy": 0.4166666666666667,
+        "macro_f1": 0.3341269841269841,
+        "per_label": {
+          "availability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "bargaining": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1-score": 0.5714285714285714,
+            "support": 2.0
+          },
+          "cancellation": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1-score": 0.5714285714285714,
+            "support": 2.0
+          },
+          "delivery_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "needs_context": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "order_tracking": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "out_of_scope": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "payment_enquiry": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+          },
+          "price_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "product_details": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "purchase_intent": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 2.0
+          },
+          "refund_request": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 2.0
+          },
+          "accuracy": 0.4166666666666667,
+          "macro avg": {
+            "precision": 0.31666666666666665,
+            "recall": 0.4166666666666667,
+            "f1-score": 0.3341269841269841,
+            "support": 24.0
+          },
+          "weighted avg": {
+            "precision": 0.31666666666666665,
+            "recall": 0.4166666666666667,
+            "f1-score": 0.3341269841269841,
+            "support": 24.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "confusion_labels": [
+          "availability",
+          "bargaining",
+          "cancellation",
+          "delivery_enquiry",
+          "needs_context",
+          "order_tracking",
+          "out_of_scope",
+          "payment_enquiry",
+          "price_enquiry",
+          "product_details",
+          "purchase_intent",
+          "refund_request"
+        ],
+        "language_slices": {
+          "en-NG": {
+            "count": 12,
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.25
+          },
+          "pcm": {
+            "count": 12,
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884
+          }
+        },
+        "selective": {
+          "threshold": 0.6,
+          "coverage": 0.0,
+          "accepted": 0,
+          "accuracy": null
+        },
+        "errors": [
+          {
+            "id": "ncid-price_enquiry-06-en-NG",
+            "text": "Send me your current price list for frozen chicken.",
+            "expected": "price_enquiry",
+            "predicted": "bargaining",
+            "score": 0.16705678383591638,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-06-pcm",
+            "text": "Abeg send wetin una dey charge for frozen chicken now.",
+            "expected": "price_enquiry",
+            "predicted": "refund_request",
+            "score": 0.15568669091822956,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-07-en-NG",
+            "text": "What is the expiry date on the yoghurt?",
+            "expected": "product_details",
+            "predicted": "price_enquiry",
+            "score": 0.1543550942946506,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-07-pcm",
+            "text": "Which day that yoghurt go expire?",
+            "expected": "product_details",
+            "predicted": "delivery_enquiry",
+            "score": 0.15328063388052632,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-en-NG",
+            "text": "May I pick up my purchase at your shop?",
+            "expected": "delivery_enquiry",
+            "predicted": "bargaining",
+            "score": 0.11651264846062638,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-pcm",
+            "text": "I fit come your shop carry wetin I buy myself?",
+            "expected": "delivery_enquiry",
+            "predicted": "bargaining",
+            "score": 0.18591860586033415,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-01-en-NG",
+            "text": "Please reserve two green shirts for me.",
+            "expected": "purchase_intent",
+            "predicted": "cancellation",
+            "score": 0.1514601335528924,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-03-en-NG",
+            "text": "Do you accept payment on delivery?",
+            "expected": "payment_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.1410110817106906,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-04-en-NG",
+            "text": "The rider has not arrived with my paid order.",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.13781606142061806,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-04-pcm",
+            "text": "Rider never bring the order wey I don pay for.",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.1391871114097455,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-05-en-NG",
+            "text": "That will not work for me.",
+            "expected": "needs_context",
+            "predicted": "purchase_intent",
+            "score": 0.13689448523556758,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-05-pcm",
+            "text": "That one no go work for me.",
+            "expected": "needs_context",
+            "predicted": "purchase_intent",
+            "score": 0.13650854020167072,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-03-en-NG",
+            "text": "I repair generators. Let me know if you need my service.",
+            "expected": "out_of_scope",
+            "predicted": "order_tracking",
+            "score": 0.11960772144465613,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-03-pcm",
+            "text": "Na generator I dey repair, hail me if you need my work.",
+            "expected": "out_of_scope",
+            "predicted": "order_tracking",
+            "score": 0.11697639568646638,
+            "language_variety": "pcm",
+            "abstained": true
+          }
+        ],
+        "predictions": [
+          {
+            "id": "ncid-price_enquiry-06-en-NG",
+            "text": "Send me your current price list for frozen chicken.",
+            "expected": "price_enquiry",
+            "predicted": "bargaining",
+            "score": 0.16705678383591638,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-06-pcm",
+            "text": "Abeg send wetin una dey charge for frozen chicken now.",
+            "expected": "price_enquiry",
+            "predicted": "refund_request",
+            "score": 0.15568669091822956,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-07-en-NG",
+            "text": "My budget is ten thousand. Would you accept that?",
+            "expected": "bargaining",
+            "predicted": "bargaining",
+            "score": 0.1400102986465802,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-07-pcm",
+            "text": "Na ten thousand I hold, you fit collect am?",
+            "expected": "bargaining",
+            "predicted": "bargaining",
+            "score": 0.1992716504920101,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-01-en-NG",
+            "text": "Do you have this sandal in size forty-two?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 0.13280491454041887,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-01-pcm",
+            "text": "Size forty-two of this sandal still dey?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 0.16684935094828565,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-07-en-NG",
+            "text": "What is the expiry date on the yoghurt?",
+            "expected": "product_details",
+            "predicted": "price_enquiry",
+            "score": 0.1543550942946506,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-07-pcm",
+            "text": "Which day that yoghurt go expire?",
+            "expected": "product_details",
+            "predicted": "delivery_enquiry",
+            "score": 0.15328063388052632,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-en-NG",
+            "text": "May I pick up my purchase at your shop?",
+            "expected": "delivery_enquiry",
+            "predicted": "bargaining",
+            "score": 0.11651264846062638,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-pcm",
+            "text": "I fit come your shop carry wetin I buy myself?",
+            "expected": "delivery_enquiry",
+            "predicted": "bargaining",
+            "score": 0.18591860586033415,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-01-en-NG",
+            "text": "Please reserve two green shirts for me.",
+            "expected": "purchase_intent",
+            "predicted": "cancellation",
+            "score": 0.1514601335528924,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-01-pcm",
+            "text": "Abeg keep two green shirt for me, I wan buy am.",
+            "expected": "purchase_intent",
+            "predicted": "purchase_intent",
+            "score": 0.18346133728014247,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-03-en-NG",
+            "text": "Do you accept payment on delivery?",
+            "expected": "payment_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.1410110817106906,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-03-pcm",
+            "text": "I fit pay when una bring am?",
+            "expected": "payment_enquiry",
+            "predicted": "payment_enquiry",
+            "score": 0.24004154564182625,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-04-en-NG",
+            "text": "The rider has not arrived with my paid order.",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.13781606142061806,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-04-pcm",
+            "text": "Rider never bring the order wey I don pay for.",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.1391871114097455,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-04-en-NG",
+            "text": "I no longer need the cake. Please stop the booking.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.13097500188280564,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-04-pcm",
+            "text": "I no need that cake again, abeg stop the booking.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.14460293396918053,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-03-en-NG",
+            "text": "The product is faulty and I want my money back.",
+            "expected": "refund_request",
+            "predicted": "refund_request",
+            "score": 0.15470048039275228,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-03-pcm",
+            "text": "This thing no dey work, I want my money back.",
+            "expected": "refund_request",
+            "predicted": "refund_request",
+            "score": 0.11854823848343807,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-05-en-NG",
+            "text": "That will not work for me.",
+            "expected": "needs_context",
+            "predicted": "purchase_intent",
+            "score": 0.13689448523556758,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-05-pcm",
+            "text": "That one no go work for me.",
+            "expected": "needs_context",
+            "predicted": "purchase_intent",
+            "score": 0.13650854020167072,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-03-en-NG",
+            "text": "I repair generators. Let me know if you need my service.",
+            "expected": "out_of_scope",
+            "predicted": "order_tracking",
+            "score": 0.11960772144465613,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-03-pcm",
+            "text": "Na generator I dey repair, hail me if you need my work.",
+            "expected": "out_of_scope",
+            "predicted": "order_tracking",
+            "score": 0.11697639568646638,
+            "language_variety": "pcm",
+            "abstained": true
+          }
+        ]
+      },
+      "test": {
+        "accuracy": 0.4375,
+        "macro_f1": 0.4142857142857143,
+        "per_label": {
+          "availability": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "bargaining": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "cancellation": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.5,
+            "support": 4.0
+          },
+          "delivery_enquiry": {
+            "precision": 0.4,
+            "recall": 0.5,
+            "f1-score": 0.4444444444444444,
+            "support": 4.0
+          },
+          "needs_context": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "order_tracking": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 4.0
+          },
+          "out_of_scope": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1-score": 0.5714285714285714,
+            "support": 4.0
+          },
+          "payment_enquiry": {
+            "precision": 0.4,
+            "recall": 0.5,
+            "f1-score": 0.4444444444444444,
+            "support": 4.0
+          },
+          "price_enquiry": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1-score": 0.3333333333333333,
+            "support": 4.0
+          },
+          "product_details": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "purchase_intent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "refund_request": {
+            "precision": 0.4,
+            "recall": 0.5,
+            "f1-score": 0.4444444444444444,
+            "support": 4.0
+          },
+          "accuracy": 0.4375,
+          "macro avg": {
+            "precision": 0.4611111111111111,
+            "recall": 0.4375,
+            "f1-score": 0.4142857142857143,
+            "support": 48.0
+          },
+          "weighted avg": {
+            "precision": 0.4611111111111111,
+            "recall": 0.4375,
+            "f1-score": 0.4142857142857143,
+            "support": 48.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "confusion_labels": [
+          "availability",
+          "bargaining",
+          "cancellation",
+          "delivery_enquiry",
+          "needs_context",
+          "order_tracking",
+          "out_of_scope",
+          "payment_enquiry",
+          "price_enquiry",
+          "product_details",
+          "purchase_intent",
+          "refund_request"
+        ],
+        "language_slices": {
+          "en-NG": {
+            "count": 24,
+            "accuracy": 0.4583333333333333,
+            "macro_f1": 0.3944444444444444
+          },
+          "pcm": {
+            "count": 24,
+            "accuracy": 0.4166666666666667,
+            "macro_f1": 0.37777777777777777
+          }
+        },
+        "selective": {
+          "threshold": 0.6,
+          "coverage": 0.0,
+          "accepted": 0,
+          "accuracy": null
+        },
+        "errors": [
+          {
+            "id": "ncid-price_enquiry-03-pcm",
+            "text": "Na one plate get that price abi na the whole set?",
+            "expected": "price_enquiry",
+            "predicted": "needs_context",
+            "score": 0.1478627148313545,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-08-en-NG",
+            "text": "Does the listed shoe price include tax?",
+            "expected": "price_enquiry",
+            "predicted": "bargaining",
+            "score": 0.13868226108754247,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-08-pcm",
+            "text": "That shoe money wey you write, tax don join am?",
+            "expected": "price_enquiry",
+            "predicted": "purchase_intent",
+            "score": 0.11167564507435801,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-05-en-NG",
+            "text": "Please remove the extra five hundred from the total.",
+            "expected": "bargaining",
+            "predicted": "refund_request",
+            "score": 0.12587421526639916,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-05-pcm",
+            "text": "Abeg comot that extra five hundred for the money.",
+            "expected": "bargaining",
+            "predicted": "refund_request",
+            "score": 0.20321944299030764,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-04-en-NG",
+            "text": "Has the black backpack sold out?",
+            "expected": "availability",
+            "predicted": "order_tracking",
+            "score": 0.13163163866213787,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-04-pcm",
+            "text": "The black backpack don finish?",
+            "expected": "availability",
+            "predicted": "delivery_enquiry",
+            "score": 0.109201173147037,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-02-en-NG",
+            "text": "What material is the bedsheet made from?",
+            "expected": "product_details",
+            "predicted": "price_enquiry",
+            "score": 0.1210215436182724,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-08-en-NG",
+            "text": "Can the inverter power a refrigerator?",
+            "expected": "product_details",
+            "predicted": "payment_enquiry",
+            "score": 0.10973398351475659,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-en-NG",
+            "text": "Will fragile plates be protected during transport?",
+            "expected": "delivery_enquiry",
+            "predicted": "out_of_scope",
+            "score": 0.10321586582344817,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-pcm",
+            "text": "Una go pack the breakable plate well so e no break for road?",
+            "expected": "delivery_enquiry",
+            "predicted": "refund_request",
+            "score": 0.13761569217519218,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-06-en-NG",
+            "text": "Please place an order for the medium mattress.",
+            "expected": "purchase_intent",
+            "predicted": "cancellation",
+            "score": 0.169181391142088,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-06-pcm",
+            "text": "Abeg order that medium mattress for me.",
+            "expected": "purchase_intent",
+            "predicted": "cancellation",
+            "score": 0.20767917063090746,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-07-en-NG",
+            "text": "I accept the quote. Go ahead with the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "cancellation",
+            "score": 0.1185708174877531,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-07-pcm",
+            "text": "I gree with the price, make una do the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "bargaining",
+            "score": 0.12676122227229392,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-07-pcm",
+            "text": "If another person transfer for me, una go accept am?",
+            "expected": "payment_enquiry",
+            "predicted": "cancellation",
+            "score": 0.12898724233881717,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-08-pcm",
+            "text": "Una dey collect cash for where person go carry goods?",
+            "expected": "payment_enquiry",
+            "predicted": "order_tracking",
+            "score": 0.12759679838986002,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-02-en-NG",
+            "text": "My order has been pending for three days. What is happening?",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.14227142075374524,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-02-pcm",
+            "text": "My order don hang for three day, wetin dey happen?",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.13938845398720487,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-04-en-NG",
+            "text": "When will the approved refund enter my account?",
+            "expected": "refund_request",
+            "predicted": "payment_enquiry",
+            "score": 0.1812583984997968,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-04-pcm",
+            "text": "That refund wey una approve, when e go enter my account?",
+            "expected": "refund_request",
+            "predicted": "payment_enquiry",
+            "score": 0.1622766589760706,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-03-en-NG",
+            "text": "What about the other option?",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.14774154194590228,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-03-pcm",
+            "text": "The other one nko?",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.14272214396477317,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-04-en-NG",
+            "text": "I am still waiting for your answer.",
+            "expected": "needs_context",
+            "predicted": "bargaining",
+            "score": 0.1413554986892718,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-04-pcm",
+            "text": "I still dey wait make you answer me.",
+            "expected": "needs_context",
+            "predicted": "bargaining",
+            "score": 0.1615391461811856,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-01-en-NG",
+            "text": "Good morning, I hope you slept well.",
+            "expected": "out_of_scope",
+            "predicted": "delivery_enquiry",
+            "score": 0.1789211152683838,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-01-pcm",
+            "text": "Good morning, hope say you sleep well.",
+            "expected": "out_of_scope",
+            "predicted": "delivery_enquiry",
+            "score": 0.15682555631722173,
+            "language_variety": "pcm",
+            "abstained": true
+          }
+        ],
+        "predictions": [
+          {
+            "id": "ncid-price_enquiry-03-en-NG",
+            "text": "Is the advertised amount for one plate or the full set?",
+            "expected": "price_enquiry",
+            "predicted": "price_enquiry",
+            "score": 0.1243735275685204,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-03-pcm",
+            "text": "Na one plate get that price abi na the whole set?",
+            "expected": "price_enquiry",
+            "predicted": "needs_context",
+            "score": 0.1478627148313545,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-08-en-NG",
+            "text": "Does the listed shoe price include tax?",
+            "expected": "price_enquiry",
+            "predicted": "bargaining",
+            "score": 0.13868226108754247,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-08-pcm",
+            "text": "That shoe money wey you write, tax don join am?",
+            "expected": "price_enquiry",
+            "predicted": "purchase_intent",
+            "score": 0.11167564507435801,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-02-en-NG",
+            "text": "I am buying six bags; can you give me a bulk discount?",
+            "expected": "bargaining",
+            "predicted": "bargaining",
+            "score": 0.1686159112692661,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-02-pcm",
+            "text": "As I dey carry six bag, reduce the money for me small.",
+            "expected": "bargaining",
+            "predicted": "bargaining",
+            "score": 0.15495336568230497,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-05-en-NG",
+            "text": "Please remove the extra five hundred from the total.",
+            "expected": "bargaining",
+            "predicted": "refund_request",
+            "score": 0.12587421526639916,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-05-pcm",
+            "text": "Abeg comot that extra five hundred for the money.",
+            "expected": "bargaining",
+            "predicted": "refund_request",
+            "score": 0.20321944299030764,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-04-en-NG",
+            "text": "Has the black backpack sold out?",
+            "expected": "availability",
+            "predicted": "order_tracking",
+            "score": 0.13163163866213787,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-04-pcm",
+            "text": "The black backpack don finish?",
+            "expected": "availability",
+            "predicted": "delivery_enquiry",
+            "score": 0.109201173147037,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-05-en-NG",
+            "text": "When will the baby cereal be back in stock?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 0.11889154125768814,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-05-pcm",
+            "text": "When una go get that baby cereal again?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 0.11919046583283484,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-02-en-NG",
+            "text": "What material is the bedsheet made from?",
+            "expected": "product_details",
+            "predicted": "price_enquiry",
+            "score": 0.1210215436182724,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-02-pcm",
+            "text": "Na which material dem take make this bedsheet?",
+            "expected": "product_details",
+            "predicted": "product_details",
+            "score": 0.12044693711319371,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-08-en-NG",
+            "text": "Can the inverter power a refrigerator?",
+            "expected": "product_details",
+            "predicted": "payment_enquiry",
+            "score": 0.10973398351475659,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-08-pcm",
+            "text": "This inverter fit carry fridge?",
+            "expected": "product_details",
+            "predicted": "product_details",
+            "score": 0.12781402067397926,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-01-en-NG",
+            "text": "Do you deliver to Kubwa in Abuja?",
+            "expected": "delivery_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.18680183973909556,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-01-pcm",
+            "text": "Una dey bring goods reach Kubwa for Abuja?",
+            "expected": "delivery_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.16014035237691657,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-en-NG",
+            "text": "Will fragile plates be protected during transport?",
+            "expected": "delivery_enquiry",
+            "predicted": "out_of_scope",
+            "score": 0.10321586582344817,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-pcm",
+            "text": "Una go pack the breakable plate well so e no break for road?",
+            "expected": "delivery_enquiry",
+            "predicted": "refund_request",
+            "score": 0.13761569217519218,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-06-en-NG",
+            "text": "Please place an order for the medium mattress.",
+            "expected": "purchase_intent",
+            "predicted": "cancellation",
+            "score": 0.169181391142088,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-06-pcm",
+            "text": "Abeg order that medium mattress for me.",
+            "expected": "purchase_intent",
+            "predicted": "cancellation",
+            "score": 0.20767917063090746,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-07-en-NG",
+            "text": "I accept the quote. Go ahead with the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "cancellation",
+            "score": 0.1185708174877531,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-07-pcm",
+            "text": "I gree with the price, make una do the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "bargaining",
+            "score": 0.12676122227229392,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-07-en-NG",
+            "text": "Will you accept a bank transfer from someone else?",
+            "expected": "payment_enquiry",
+            "predicted": "payment_enquiry",
+            "score": 0.2022813179295992,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-07-pcm",
+            "text": "If another person transfer for me, una go accept am?",
+            "expected": "payment_enquiry",
+            "predicted": "cancellation",
+            "score": 0.12898724233881717,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-08-en-NG",
+            "text": "Is cash accepted at your pickup point?",
+            "expected": "payment_enquiry",
+            "predicted": "payment_enquiry",
+            "score": 0.10469886449490025,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-08-pcm",
+            "text": "Una dey collect cash for where person go carry goods?",
+            "expected": "payment_enquiry",
+            "predicted": "order_tracking",
+            "score": 0.12759679838986002,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-02-en-NG",
+            "text": "My order has been pending for three days. What is happening?",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.14227142075374524,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-02-pcm",
+            "text": "My order don hang for three day, wetin dey happen?",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.13938845398720487,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-08-en-NG",
+            "text": "You promised my parcel today. Is the rider on the way?",
+            "expected": "order_tracking",
+            "predicted": "order_tracking",
+            "score": 0.14746106834597542,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-08-pcm",
+            "text": "You talk say my parcel go come today, rider don dey road?",
+            "expected": "order_tracking",
+            "predicted": "order_tracking",
+            "score": 0.17544403269216327,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-03-en-NG",
+            "text": "I accidentally ordered twice. Cancel the second order.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.1782098742885797,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-03-pcm",
+            "text": "I mistakenly order two times, cancel the second one.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.14924018343583342,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-08-en-NG",
+            "text": "My event was postponed, so cancel the catering request.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.1737128856408986,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-08-pcm",
+            "text": "Dem don shift my event, so cancel that food order.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.18989953513764882,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-01-en-NG",
+            "text": "The returned blender has reached you. Please refund me.",
+            "expected": "refund_request",
+            "predicted": "refund_request",
+            "score": 0.18182124260149893,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-01-pcm",
+            "text": "The blender wey I return don reach una, abeg give me my money back.",
+            "expected": "refund_request",
+            "predicted": "refund_request",
+            "score": 0.2113213139337703,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-04-en-NG",
+            "text": "When will the approved refund enter my account?",
+            "expected": "refund_request",
+            "predicted": "payment_enquiry",
+            "score": 0.1812583984997968,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-04-pcm",
+            "text": "That refund wey una approve, when e go enter my account?",
+            "expected": "refund_request",
+            "predicted": "payment_enquiry",
+            "score": 0.1622766589760706,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-03-en-NG",
+            "text": "What about the other option?",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.14774154194590228,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-03-pcm",
+            "text": "The other one nko?",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.14272214396477317,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-04-en-NG",
+            "text": "I am still waiting for your answer.",
+            "expected": "needs_context",
+            "predicted": "bargaining",
+            "score": 0.1413554986892718,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-04-pcm",
+            "text": "I still dey wait make you answer me.",
+            "expected": "needs_context",
+            "predicted": "bargaining",
+            "score": 0.1615391461811856,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-01-en-NG",
+            "text": "Good morning, I hope you slept well.",
+            "expected": "out_of_scope",
+            "predicted": "delivery_enquiry",
+            "score": 0.1789211152683838,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-01-pcm",
+            "text": "Good morning, hope say you sleep well.",
+            "expected": "out_of_scope",
+            "predicted": "delivery_enquiry",
+            "score": 0.15682555631722173,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-05-en-NG",
+            "text": "Happy birthday to your sister.",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope",
+            "score": 0.11233026149413287,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-05-pcm",
+            "text": "Happy birthday to your sister o.",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope",
+            "score": 0.11160694432355414,
+            "language_variety": "pcm",
+            "abstained": true
+          }
+        ]
+      },
+      "challenge": {
+        "metric": "top_one_membership_not_multilabel_recall",
+        "count": 24,
+        "top_one_membership": 0.875,
+        "predictions": [
+          {
+            "id": "ncid-availability+price_enquiry-01-en-NG",
+            "labels": [
+              "availability",
+              "price_enquiry"
+            ],
+            "predicted": "price_enquiry"
+          },
+          {
+            "id": "ncid-availability+price_enquiry-01-pcm",
+            "labels": [
+              "availability",
+              "price_enquiry"
+            ],
+            "predicted": "price_enquiry"
+          },
+          {
+            "id": "ncid-bargaining+delivery_enquiry-01-en-NG",
+            "labels": [
+              "bargaining",
+              "delivery_enquiry"
+            ],
+            "predicted": "bargaining"
+          },
+          {
+            "id": "ncid-bargaining+delivery_enquiry-01-pcm",
+            "labels": [
+              "bargaining",
+              "delivery_enquiry"
+            ],
+            "predicted": "bargaining"
+          },
+          {
+            "id": "ncid-payment_enquiry+purchase_intent-01-en-NG",
+            "labels": [
+              "payment_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "payment_enquiry"
+          },
+          {
+            "id": "ncid-payment_enquiry+purchase_intent-01-pcm",
+            "labels": [
+              "payment_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "payment_enquiry"
+          },
+          {
+            "id": "ncid-cancellation+refund_request-01-en-NG",
+            "labels": [
+              "cancellation",
+              "refund_request"
+            ],
+            "predicted": "refund_request"
+          },
+          {
+            "id": "ncid-cancellation+refund_request-01-pcm",
+            "labels": [
+              "cancellation",
+              "refund_request"
+            ],
+            "predicted": "refund_request"
+          },
+          {
+            "id": "ncid-order_tracking+refund_request-01-en-NG",
+            "labels": [
+              "order_tracking",
+              "refund_request"
+            ],
+            "predicted": "order_tracking"
+          },
+          {
+            "id": "ncid-order_tracking+refund_request-01-pcm",
+            "labels": [
+              "order_tracking",
+              "refund_request"
+            ],
+            "predicted": "order_tracking"
+          },
+          {
+            "id": "ncid-availability+product_details-01-en-NG",
+            "labels": [
+              "availability",
+              "product_details"
+            ],
+            "predicted": "price_enquiry"
+          },
+          {
+            "id": "ncid-availability+product_details-01-pcm",
+            "labels": [
+              "availability",
+              "product_details"
+            ],
+            "predicted": "product_details"
+          },
+          {
+            "id": "ncid-delivery_enquiry+payment_enquiry-01-en-NG",
+            "labels": [
+              "delivery_enquiry",
+              "payment_enquiry"
+            ],
+            "predicted": "payment_enquiry"
+          },
+          {
+            "id": "ncid-delivery_enquiry+payment_enquiry-01-pcm",
+            "labels": [
+              "delivery_enquiry",
+              "payment_enquiry"
+            ],
+            "predicted": "delivery_enquiry"
+          },
+          {
+            "id": "ncid-price_enquiry+purchase_intent-01-en-NG",
+            "labels": [
+              "price_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "bargaining"
+          },
+          {
+            "id": "ncid-price_enquiry+purchase_intent-01-pcm",
+            "labels": [
+              "price_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "price_enquiry"
+          },
+          {
+            "id": "ncid-product_details+refund_request-01-en-NG",
+            "labels": [
+              "product_details",
+              "refund_request"
+            ],
+            "predicted": "product_details"
+          },
+          {
+            "id": "ncid-product_details+refund_request-01-pcm",
+            "labels": [
+              "product_details",
+              "refund_request"
+            ],
+            "predicted": "refund_request"
+          },
+          {
+            "id": "ncid-bargaining+purchase_intent-01-en-NG",
+            "labels": [
+              "bargaining",
+              "purchase_intent"
+            ],
+            "predicted": "purchase_intent"
+          },
+          {
+            "id": "ncid-bargaining+purchase_intent-01-pcm",
+            "labels": [
+              "bargaining",
+              "purchase_intent"
+            ],
+            "predicted": "bargaining"
+          },
+          {
+            "id": "ncid-availability+delivery_enquiry-01-en-NG",
+            "labels": [
+              "availability",
+              "delivery_enquiry"
+            ],
+            "predicted": "delivery_enquiry"
+          },
+          {
+            "id": "ncid-availability+delivery_enquiry-01-pcm",
+            "labels": [
+              "availability",
+              "delivery_enquiry"
+            ],
+            "predicted": "bargaining"
+          },
+          {
+            "id": "ncid-order_tracking+payment_enquiry-01-en-NG",
+            "labels": [
+              "order_tracking",
+              "payment_enquiry"
+            ],
+            "predicted": "payment_enquiry"
+          },
+          {
+            "id": "ncid-order_tracking+payment_enquiry-01-pcm",
+            "labels": [
+              "order_tracking",
+              "payment_enquiry"
+            ],
+            "predicted": "payment_enquiry"
+          }
+        ]
+      }
+    },
+    "minilm": {
+      "validation": {
+        "accuracy": 0.4583333333333333,
+        "macro_f1": 0.38095238095238093,
+        "per_label": {
+          "availability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "bargaining": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 2.0
+          },
+          "cancellation": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1-score": 0.5714285714285714,
+            "support": 2.0
+          },
+          "delivery_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "needs_context": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "order_tracking": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "out_of_scope": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "payment_enquiry": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 2.0
+          },
+          "price_enquiry": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "product_details": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "purchase_intent": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 2.0
+          },
+          "refund_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 2.0
+          },
+          "accuracy": 0.4583333333333333,
+          "macro avg": {
+            "precision": 0.33888888888888885,
+            "recall": 0.4583333333333333,
+            "f1-score": 0.38095238095238093,
+            "support": 24.0
+          },
+          "weighted avg": {
+            "precision": 0.33888888888888885,
+            "recall": 0.4583333333333333,
+            "f1-score": 0.38095238095238093,
+            "support": 24.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "confusion_labels": [
+          "availability",
+          "bargaining",
+          "cancellation",
+          "delivery_enquiry",
+          "needs_context",
+          "order_tracking",
+          "out_of_scope",
+          "payment_enquiry",
+          "price_enquiry",
+          "product_details",
+          "purchase_intent",
+          "refund_request"
+        ],
+        "language_slices": {
+          "en-NG": {
+            "count": 12,
+            "accuracy": 0.4166666666666667,
+            "macro_f1": 0.3333333333333333
+          },
+          "pcm": {
+            "count": 12,
+            "accuracy": 0.5,
+            "macro_f1": 0.4305555555555555
+          }
+        },
+        "selective": {
+          "threshold": 0.6,
+          "coverage": 0.0,
+          "accepted": 0,
+          "accuracy": null
+        },
+        "errors": [
+          {
+            "id": "ncid-price_enquiry-06-en-NG",
+            "text": "Send me your current price list for frozen chicken.",
+            "expected": "price_enquiry",
+            "predicted": "purchase_intent",
+            "score": 0.13300380110740662,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-06-pcm",
+            "text": "Abeg send wetin una dey charge for frozen chicken now.",
+            "expected": "price_enquiry",
+            "predicted": "order_tracking",
+            "score": 0.10807586461305618,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-07-en-NG",
+            "text": "My budget is ten thousand. Would you accept that?",
+            "expected": "bargaining",
+            "predicted": "price_enquiry",
+            "score": 0.15357056260108948,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-07-en-NG",
+            "text": "What is the expiry date on the yoghurt?",
+            "expected": "product_details",
+            "predicted": "order_tracking",
+            "score": 0.1104215681552887,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-07-pcm",
+            "text": "Which day that yoghurt go expire?",
+            "expected": "product_details",
+            "predicted": "out_of_scope",
+            "score": 0.11226622760295868,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-en-NG",
+            "text": "May I pick up my purchase at your shop?",
+            "expected": "delivery_enquiry",
+            "predicted": "bargaining",
+            "score": 0.23293428122997284,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-pcm",
+            "text": "I fit come your shop carry wetin I buy myself?",
+            "expected": "delivery_enquiry",
+            "predicted": "bargaining",
+            "score": 0.2027934193611145,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-04-en-NG",
+            "text": "The rider has not arrived with my paid order.",
+            "expected": "order_tracking",
+            "predicted": "payment_enquiry",
+            "score": 0.16269348561763763,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-04-pcm",
+            "text": "Rider never bring the order wey I don pay for.",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.1309691071510315,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-05-en-NG",
+            "text": "That will not work for me.",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.18710115551948547,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-05-pcm",
+            "text": "That one no go work for me.",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.1512090414762497,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-03-en-NG",
+            "text": "I repair generators. Let me know if you need my service.",
+            "expected": "out_of_scope",
+            "predicted": "product_details",
+            "score": 0.12682774662971497,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-03-pcm",
+            "text": "Na generator I dey repair, hail me if you need my work.",
+            "expected": "out_of_scope",
+            "predicted": "product_details",
+            "score": 0.1329774111509323,
+            "language_variety": "pcm",
+            "abstained": true
+          }
+        ],
+        "predictions": [
+          {
+            "id": "ncid-price_enquiry-06-en-NG",
+            "text": "Send me your current price list for frozen chicken.",
+            "expected": "price_enquiry",
+            "predicted": "purchase_intent",
+            "score": 0.13300380110740662,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-06-pcm",
+            "text": "Abeg send wetin una dey charge for frozen chicken now.",
+            "expected": "price_enquiry",
+            "predicted": "order_tracking",
+            "score": 0.10807586461305618,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-07-en-NG",
+            "text": "My budget is ten thousand. Would you accept that?",
+            "expected": "bargaining",
+            "predicted": "price_enquiry",
+            "score": 0.15357056260108948,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-07-pcm",
+            "text": "Na ten thousand I hold, you fit collect am?",
+            "expected": "bargaining",
+            "predicted": "bargaining",
+            "score": 0.15104906260967255,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-01-en-NG",
+            "text": "Do you have this sandal in size forty-two?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 0.2061230093240738,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-01-pcm",
+            "text": "Size forty-two of this sandal still dey?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 0.2063913494348526,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-07-en-NG",
+            "text": "What is the expiry date on the yoghurt?",
+            "expected": "product_details",
+            "predicted": "order_tracking",
+            "score": 0.1104215681552887,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-07-pcm",
+            "text": "Which day that yoghurt go expire?",
+            "expected": "product_details",
+            "predicted": "out_of_scope",
+            "score": 0.11226622760295868,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-en-NG",
+            "text": "May I pick up my purchase at your shop?",
+            "expected": "delivery_enquiry",
+            "predicted": "bargaining",
+            "score": 0.23293428122997284,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-04-pcm",
+            "text": "I fit come your shop carry wetin I buy myself?",
+            "expected": "delivery_enquiry",
+            "predicted": "bargaining",
+            "score": 0.2027934193611145,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-01-en-NG",
+            "text": "Please reserve two green shirts for me.",
+            "expected": "purchase_intent",
+            "predicted": "purchase_intent",
+            "score": 0.22015340626239777,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-01-pcm",
+            "text": "Abeg keep two green shirt for me, I wan buy am.",
+            "expected": "purchase_intent",
+            "predicted": "purchase_intent",
+            "score": 0.25280144810676575,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-03-en-NG",
+            "text": "Do you accept payment on delivery?",
+            "expected": "payment_enquiry",
+            "predicted": "payment_enquiry",
+            "score": 0.22061783075332642,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-03-pcm",
+            "text": "I fit pay when una bring am?",
+            "expected": "payment_enquiry",
+            "predicted": "payment_enquiry",
+            "score": 0.2789948284626007,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-04-en-NG",
+            "text": "The rider has not arrived with my paid order.",
+            "expected": "order_tracking",
+            "predicted": "payment_enquiry",
+            "score": 0.16269348561763763,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-04-pcm",
+            "text": "Rider never bring the order wey I don pay for.",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.1309691071510315,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-04-en-NG",
+            "text": "I no longer need the cake. Please stop the booking.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.18062032759189606,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-04-pcm",
+            "text": "I no need that cake again, abeg stop the booking.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.1832212656736374,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-03-en-NG",
+            "text": "The product is faulty and I want my money back.",
+            "expected": "refund_request",
+            "predicted": "refund_request",
+            "score": 0.1784820705652237,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-03-pcm",
+            "text": "This thing no dey work, I want my money back.",
+            "expected": "refund_request",
+            "predicted": "refund_request",
+            "score": 0.21109376847743988,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-05-en-NG",
+            "text": "That will not work for me.",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.18710115551948547,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-05-pcm",
+            "text": "That one no go work for me.",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.1512090414762497,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-03-en-NG",
+            "text": "I repair generators. Let me know if you need my service.",
+            "expected": "out_of_scope",
+            "predicted": "product_details",
+            "score": 0.12682774662971497,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-03-pcm",
+            "text": "Na generator I dey repair, hail me if you need my work.",
+            "expected": "out_of_scope",
+            "predicted": "product_details",
+            "score": 0.1329774111509323,
+            "language_variety": "pcm",
+            "abstained": true
+          }
+        ]
+      },
+      "test": {
+        "accuracy": 0.5625,
+        "macro_f1": 0.5410894660894661,
+        "per_label": {
+          "availability": {
+            "precision": 0.3333333333333333,
+            "recall": 0.25,
+            "f1-score": 0.2857142857142857,
+            "support": 4.0
+          },
+          "bargaining": {
+            "precision": 0.3333333333333333,
+            "recall": 0.25,
+            "f1-score": 0.2857142857142857,
+            "support": 4.0
+          },
+          "cancellation": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "delivery_enquiry": {
+            "precision": 0.5,
+            "recall": 0.75,
+            "f1-score": 0.6,
+            "support": 4.0
+          },
+          "needs_context": {
+            "precision": 0.42857142857142855,
+            "recall": 0.75,
+            "f1-score": 0.5454545454545454,
+            "support": 4.0
+          },
+          "order_tracking": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "out_of_scope": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "payment_enquiry": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 4.0
+          },
+          "price_enquiry": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 4.0
+          },
+          "product_details": {
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "purchase_intent": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1-score": 0.5714285714285714,
+            "support": 4.0
+          },
+          "refund_request": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1-score": 0.5714285714285714,
+            "support": 4.0
+          },
+          "accuracy": 0.5625,
+          "macro avg": {
+            "precision": 0.6273809523809524,
+            "recall": 0.5625,
+            "f1-score": 0.5410894660894661,
+            "support": 48.0
+          },
+          "weighted avg": {
+            "precision": 0.6273809523809524,
+            "recall": 0.5625,
+            "f1-score": 0.5410894660894661,
+            "support": 48.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "confusion_labels": [
+          "availability",
+          "bargaining",
+          "cancellation",
+          "delivery_enquiry",
+          "needs_context",
+          "order_tracking",
+          "out_of_scope",
+          "payment_enquiry",
+          "price_enquiry",
+          "product_details",
+          "purchase_intent",
+          "refund_request"
+        ],
+        "language_slices": {
+          "en-NG": {
+            "count": 24,
+            "accuracy": 0.5416666666666666,
+            "macro_f1": 0.4615079365079365
+          },
+          "pcm": {
+            "count": 24,
+            "accuracy": 0.5833333333333334,
+            "macro_f1": 0.5448412698412698
+          }
+        },
+        "selective": {
+          "threshold": 0.6,
+          "coverage": 0.0,
+          "accepted": 0,
+          "accuracy": null
+        },
+        "errors": [
+          {
+            "id": "ncid-price_enquiry-08-pcm",
+            "text": "That shoe money wey you write, tax don join am?",
+            "expected": "price_enquiry",
+            "predicted": "bargaining",
+            "score": 0.145442932844162,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-02-en-NG",
+            "text": "I am buying six bags; can you give me a bulk discount?",
+            "expected": "bargaining",
+            "predicted": "price_enquiry",
+            "score": 0.18382896482944489,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-05-en-NG",
+            "text": "Please remove the extra five hundred from the total.",
+            "expected": "bargaining",
+            "predicted": "cancellation",
+            "score": 0.13567185401916504,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-05-pcm",
+            "text": "Abeg comot that extra five hundred for the money.",
+            "expected": "bargaining",
+            "predicted": "refund_request",
+            "score": 0.1587619185447693,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-04-en-NG",
+            "text": "Has the black backpack sold out?",
+            "expected": "availability",
+            "predicted": "delivery_enquiry",
+            "score": 0.11851385980844498,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-04-pcm",
+            "text": "The black backpack don finish?",
+            "expected": "availability",
+            "predicted": "product_details",
+            "score": 0.13045048713684082,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-05-pcm",
+            "text": "When una go get that baby cereal again?",
+            "expected": "availability",
+            "predicted": "needs_context",
+            "score": 0.15103894472122192,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-08-pcm",
+            "text": "This inverter fit carry fridge?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 0.2226470559835434,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-en-NG",
+            "text": "Will fragile plates be protected during transport?",
+            "expected": "delivery_enquiry",
+            "predicted": "product_details",
+            "score": 0.15023548901081085,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-07-en-NG",
+            "text": "I accept the quote. Go ahead with the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "needs_context",
+            "score": 0.21666821837425232,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-07-pcm",
+            "text": "I gree with the price, make una do the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "bargaining",
+            "score": 0.13964740931987762,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-08-pcm",
+            "text": "Una dey collect cash for where person go carry goods?",
+            "expected": "payment_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.16281116008758545,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-02-en-NG",
+            "text": "My order has been pending for three days. What is happening?",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.18040573596954346,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-02-pcm",
+            "text": "My order don hang for three day, wetin dey happen?",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.21191507577896118,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-08-en-NG",
+            "text": "You promised my parcel today. Is the rider on the way?",
+            "expected": "order_tracking",
+            "predicted": "delivery_enquiry",
+            "score": 0.14698810875415802,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-01-en-NG",
+            "text": "The returned blender has reached you. Please refund me.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 0.15251268446445465,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-04-en-NG",
+            "text": "When will the approved refund enter my account?",
+            "expected": "refund_request",
+            "predicted": "payment_enquiry",
+            "score": 0.26230913400650024,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-03-en-NG",
+            "text": "What about the other option?",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.13219580054283142,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-01-pcm",
+            "text": "Good morning, hope say you sleep well.",
+            "expected": "out_of_scope",
+            "predicted": "needs_context",
+            "score": 0.16673040390014648,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-05-en-NG",
+            "text": "Happy birthday to your sister.",
+            "expected": "out_of_scope",
+            "predicted": "purchase_intent",
+            "score": 0.12092667818069458,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-05-pcm",
+            "text": "Happy birthday to your sister o.",
+            "expected": "out_of_scope",
+            "predicted": "needs_context",
+            "score": 0.13302259147167206,
+            "language_variety": "pcm",
+            "abstained": true
+          }
+        ],
+        "predictions": [
+          {
+            "id": "ncid-price_enquiry-03-en-NG",
+            "text": "Is the advertised amount for one plate or the full set?",
+            "expected": "price_enquiry",
+            "predicted": "price_enquiry",
+            "score": 0.2008480578660965,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-03-pcm",
+            "text": "Na one plate get that price abi na the whole set?",
+            "expected": "price_enquiry",
+            "predicted": "price_enquiry",
+            "score": 0.1233827993273735,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-08-en-NG",
+            "text": "Does the listed shoe price include tax?",
+            "expected": "price_enquiry",
+            "predicted": "price_enquiry",
+            "score": 0.19272439181804657,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-price_enquiry-08-pcm",
+            "text": "That shoe money wey you write, tax don join am?",
+            "expected": "price_enquiry",
+            "predicted": "bargaining",
+            "score": 0.145442932844162,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-02-en-NG",
+            "text": "I am buying six bags; can you give me a bulk discount?",
+            "expected": "bargaining",
+            "predicted": "price_enquiry",
+            "score": 0.18382896482944489,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-02-pcm",
+            "text": "As I dey carry six bag, reduce the money for me small.",
+            "expected": "bargaining",
+            "predicted": "bargaining",
+            "score": 0.2054578810930252,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-05-en-NG",
+            "text": "Please remove the extra five hundred from the total.",
+            "expected": "bargaining",
+            "predicted": "cancellation",
+            "score": 0.13567185401916504,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-bargaining-05-pcm",
+            "text": "Abeg comot that extra five hundred for the money.",
+            "expected": "bargaining",
+            "predicted": "refund_request",
+            "score": 0.1587619185447693,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-04-en-NG",
+            "text": "Has the black backpack sold out?",
+            "expected": "availability",
+            "predicted": "delivery_enquiry",
+            "score": 0.11851385980844498,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-04-pcm",
+            "text": "The black backpack don finish?",
+            "expected": "availability",
+            "predicted": "product_details",
+            "score": 0.13045048713684082,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-05-en-NG",
+            "text": "When will the baby cereal be back in stock?",
+            "expected": "availability",
+            "predicted": "availability",
+            "score": 0.15221917629241943,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-availability-05-pcm",
+            "text": "When una go get that baby cereal again?",
+            "expected": "availability",
+            "predicted": "needs_context",
+            "score": 0.15103894472122192,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-02-en-NG",
+            "text": "What material is the bedsheet made from?",
+            "expected": "product_details",
+            "predicted": "product_details",
+            "score": 0.1919853538274765,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-02-pcm",
+            "text": "Na which material dem take make this bedsheet?",
+            "expected": "product_details",
+            "predicted": "product_details",
+            "score": 0.1678190380334854,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-08-en-NG",
+            "text": "Can the inverter power a refrigerator?",
+            "expected": "product_details",
+            "predicted": "product_details",
+            "score": 0.22637908160686493,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-product_details-08-pcm",
+            "text": "This inverter fit carry fridge?",
+            "expected": "product_details",
+            "predicted": "availability",
+            "score": 0.2226470559835434,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-01-en-NG",
+            "text": "Do you deliver to Kubwa in Abuja?",
+            "expected": "delivery_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.20893777906894684,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-01-pcm",
+            "text": "Una dey bring goods reach Kubwa for Abuja?",
+            "expected": "delivery_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.2192917764186859,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-en-NG",
+            "text": "Will fragile plates be protected during transport?",
+            "expected": "delivery_enquiry",
+            "predicted": "product_details",
+            "score": 0.15023548901081085,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-delivery_enquiry-08-pcm",
+            "text": "Una go pack the breakable plate well so e no break for road?",
+            "expected": "delivery_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.10732055455446243,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-06-en-NG",
+            "text": "Please place an order for the medium mattress.",
+            "expected": "purchase_intent",
+            "predicted": "purchase_intent",
+            "score": 0.1446436643600464,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-06-pcm",
+            "text": "Abeg order that medium mattress for me.",
+            "expected": "purchase_intent",
+            "predicted": "purchase_intent",
+            "score": 0.17913569509983063,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-07-en-NG",
+            "text": "I accept the quote. Go ahead with the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "needs_context",
+            "score": 0.21666821837425232,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-purchase_intent-07-pcm",
+            "text": "I gree with the price, make una do the cake order.",
+            "expected": "purchase_intent",
+            "predicted": "bargaining",
+            "score": 0.13964740931987762,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-07-en-NG",
+            "text": "Will you accept a bank transfer from someone else?",
+            "expected": "payment_enquiry",
+            "predicted": "payment_enquiry",
+            "score": 0.28844842314720154,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-07-pcm",
+            "text": "If another person transfer for me, una go accept am?",
+            "expected": "payment_enquiry",
+            "predicted": "payment_enquiry",
+            "score": 0.19942277669906616,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-08-en-NG",
+            "text": "Is cash accepted at your pickup point?",
+            "expected": "payment_enquiry",
+            "predicted": "payment_enquiry",
+            "score": 0.20305995643138885,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-payment_enquiry-08-pcm",
+            "text": "Una dey collect cash for where person go carry goods?",
+            "expected": "payment_enquiry",
+            "predicted": "delivery_enquiry",
+            "score": 0.16281116008758545,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-02-en-NG",
+            "text": "My order has been pending for three days. What is happening?",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.18040573596954346,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-02-pcm",
+            "text": "My order don hang for three day, wetin dey happen?",
+            "expected": "order_tracking",
+            "predicted": "cancellation",
+            "score": 0.21191507577896118,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-08-en-NG",
+            "text": "You promised my parcel today. Is the rider on the way?",
+            "expected": "order_tracking",
+            "predicted": "delivery_enquiry",
+            "score": 0.14698810875415802,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-order_tracking-08-pcm",
+            "text": "You talk say my parcel go come today, rider don dey road?",
+            "expected": "order_tracking",
+            "predicted": "order_tracking",
+            "score": 0.15753009915351868,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-03-en-NG",
+            "text": "I accidentally ordered twice. Cancel the second order.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.2763701379299164,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-03-pcm",
+            "text": "I mistakenly order two times, cancel the second one.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.257851243019104,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-08-en-NG",
+            "text": "My event was postponed, so cancel the catering request.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.2953896224498749,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-cancellation-08-pcm",
+            "text": "Dem don shift my event, so cancel that food order.",
+            "expected": "cancellation",
+            "predicted": "cancellation",
+            "score": 0.3453276455402374,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-01-en-NG",
+            "text": "The returned blender has reached you. Please refund me.",
+            "expected": "refund_request",
+            "predicted": "availability",
+            "score": 0.15251268446445465,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-01-pcm",
+            "text": "The blender wey I return don reach una, abeg give me my money back.",
+            "expected": "refund_request",
+            "predicted": "refund_request",
+            "score": 0.18905030190944672,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-04-en-NG",
+            "text": "When will the approved refund enter my account?",
+            "expected": "refund_request",
+            "predicted": "payment_enquiry",
+            "score": 0.26230913400650024,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-refund_request-04-pcm",
+            "text": "That refund wey una approve, when e go enter my account?",
+            "expected": "refund_request",
+            "predicted": "refund_request",
+            "score": 0.23555774986743927,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-03-en-NG",
+            "text": "What about the other option?",
+            "expected": "needs_context",
+            "predicted": "cancellation",
+            "score": 0.13219580054283142,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-03-pcm",
+            "text": "The other one nko?",
+            "expected": "needs_context",
+            "predicted": "needs_context",
+            "score": 0.21808172762393951,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-04-en-NG",
+            "text": "I am still waiting for your answer.",
+            "expected": "needs_context",
+            "predicted": "needs_context",
+            "score": 0.16483677923679352,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-needs_context-04-pcm",
+            "text": "I still dey wait make you answer me.",
+            "expected": "needs_context",
+            "predicted": "needs_context",
+            "score": 0.161566823720932,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-01-en-NG",
+            "text": "Good morning, I hope you slept well.",
+            "expected": "out_of_scope",
+            "predicted": "out_of_scope",
+            "score": 0.17052313685417175,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-01-pcm",
+            "text": "Good morning, hope say you sleep well.",
+            "expected": "out_of_scope",
+            "predicted": "needs_context",
+            "score": 0.16673040390014648,
+            "language_variety": "pcm",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-05-en-NG",
+            "text": "Happy birthday to your sister.",
+            "expected": "out_of_scope",
+            "predicted": "purchase_intent",
+            "score": 0.12092667818069458,
+            "language_variety": "en-NG",
+            "abstained": true
+          },
+          {
+            "id": "ncid-out_of_scope-05-pcm",
+            "text": "Happy birthday to your sister o.",
+            "expected": "out_of_scope",
+            "predicted": "needs_context",
+            "score": 0.13302259147167206,
+            "language_variety": "pcm",
+            "abstained": true
+          }
+        ]
+      },
+      "challenge": {
+        "metric": "top_one_membership_not_multilabel_recall",
+        "count": 24,
+        "top_one_membership": 0.8333333333333334,
+        "predictions": [
+          {
+            "id": "ncid-availability+price_enquiry-01-en-NG",
+            "labels": [
+              "availability",
+              "price_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-availability+price_enquiry-01-pcm",
+            "labels": [
+              "availability",
+              "price_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-bargaining+delivery_enquiry-01-en-NG",
+            "labels": [
+              "bargaining",
+              "delivery_enquiry"
+            ],
+            "predicted": "delivery_enquiry"
+          },
+          {
+            "id": "ncid-bargaining+delivery_enquiry-01-pcm",
+            "labels": [
+              "bargaining",
+              "delivery_enquiry"
+            ],
+            "predicted": "bargaining"
+          },
+          {
+            "id": "ncid-payment_enquiry+purchase_intent-01-en-NG",
+            "labels": [
+              "payment_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "purchase_intent"
+          },
+          {
+            "id": "ncid-payment_enquiry+purchase_intent-01-pcm",
+            "labels": [
+              "payment_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "payment_enquiry"
+          },
+          {
+            "id": "ncid-cancellation+refund_request-01-en-NG",
+            "labels": [
+              "cancellation",
+              "refund_request"
+            ],
+            "predicted": "cancellation"
+          },
+          {
+            "id": "ncid-cancellation+refund_request-01-pcm",
+            "labels": [
+              "cancellation",
+              "refund_request"
+            ],
+            "predicted": "cancellation"
+          },
+          {
+            "id": "ncid-order_tracking+refund_request-01-en-NG",
+            "labels": [
+              "order_tracking",
+              "refund_request"
+            ],
+            "predicted": "order_tracking"
+          },
+          {
+            "id": "ncid-order_tracking+refund_request-01-pcm",
+            "labels": [
+              "order_tracking",
+              "refund_request"
+            ],
+            "predicted": "refund_request"
+          },
+          {
+            "id": "ncid-availability+product_details-01-en-NG",
+            "labels": [
+              "availability",
+              "product_details"
+            ],
+            "predicted": "price_enquiry"
+          },
+          {
+            "id": "ncid-availability+product_details-01-pcm",
+            "labels": [
+              "availability",
+              "product_details"
+            ],
+            "predicted": "product_details"
+          },
+          {
+            "id": "ncid-delivery_enquiry+payment_enquiry-01-en-NG",
+            "labels": [
+              "delivery_enquiry",
+              "payment_enquiry"
+            ],
+            "predicted": "delivery_enquiry"
+          },
+          {
+            "id": "ncid-delivery_enquiry+payment_enquiry-01-pcm",
+            "labels": [
+              "delivery_enquiry",
+              "payment_enquiry"
+            ],
+            "predicted": "payment_enquiry"
+          },
+          {
+            "id": "ncid-price_enquiry+purchase_intent-01-en-NG",
+            "labels": [
+              "price_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "price_enquiry"
+          },
+          {
+            "id": "ncid-price_enquiry+purchase_intent-01-pcm",
+            "labels": [
+              "price_enquiry",
+              "purchase_intent"
+            ],
+            "predicted": "purchase_intent"
+          },
+          {
+            "id": "ncid-product_details+refund_request-01-en-NG",
+            "labels": [
+              "product_details",
+              "refund_request"
+            ],
+            "predicted": "product_details"
+          },
+          {
+            "id": "ncid-product_details+refund_request-01-pcm",
+            "labels": [
+              "product_details",
+              "refund_request"
+            ],
+            "predicted": "purchase_intent"
+          },
+          {
+            "id": "ncid-bargaining+purchase_intent-01-en-NG",
+            "labels": [
+              "bargaining",
+              "purchase_intent"
+            ],
+            "predicted": "purchase_intent"
+          },
+          {
+            "id": "ncid-bargaining+purchase_intent-01-pcm",
+            "labels": [
+              "bargaining",
+              "purchase_intent"
+            ],
+            "predicted": "bargaining"
+          },
+          {
+            "id": "ncid-availability+delivery_enquiry-01-en-NG",
+            "labels": [
+              "availability",
+              "delivery_enquiry"
+            ],
+            "predicted": "availability"
+          },
+          {
+            "id": "ncid-availability+delivery_enquiry-01-pcm",
+            "labels": [
+              "availability",
+              "delivery_enquiry"
+            ],
+            "predicted": "purchase_intent"
+          },
+          {
+            "id": "ncid-order_tracking+payment_enquiry-01-en-NG",
+            "labels": [
+              "order_tracking",
+              "payment_enquiry"
+            ],
+            "predicted": "payment_enquiry"
+          },
+          {
+            "id": "ncid-order_tracking+payment_enquiry-01-pcm",
+            "labels": [
+              "order_tracking",
+              "payment_enquiry"
+            ],
+            "predicted": "delivery_enquiry"
+          }
+        ]
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "lock_sha256": "785149661e2ff3506a9156d66887abd4add65804cd1eb48903cb4595dc2a2d18",
+    "source_sha256": {
+      "data.py": "f219e783469eb7c3db66405f73171b0f3d214a60df2a89e5c82c39b8cacbadf3",
+      "evaluate.py": "94a7148f21011ec155b1f6e9907d0ea8a2d5afbeb2f27137536941c9802a8898"
+    },
+    "packages": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "fastapi": "0.167.0",
+      "sentence-transformers": "5.7.0",
+      "torch": "2.15.0",
+      "transformers": "5.27.1",
+      "huggingface-hub": "2.7.0"
+    }
+  },
+  "limitations": [
+    "All text and labels are AI-generated and human-unreviewed.",
+    "Test scenarios are group-held-out but not independently authored.",
+    "Small balanced synthetic results do not estimate real-world performance.",
+    "Multi-intent detection is not supported by this single-label classifier."
+  ],
+  "elapsed_seconds": 22.265596708049998
+}

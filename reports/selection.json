@@ -1,0 +1,45 @@
+{
+  "selected": "minilm",
+  "validation_macro_f1": {
+    "majority": 0.012820512820512822,
+    "tfidf": 0.3341269841269841,
+    "minilm": 0.38095238095238093
+  },
+  "abstention": {
+    "threshold": 0.6,
+    "qualified": false,
+    "candidates": [
+      {
+        "threshold": 0.2,
+        "accepted": 9,
+        "accuracy": 0.7777777777777778
+      },
+      {
+        "threshold": 0.3,
+        "accepted": 0,
+        "accuracy": null
+      },
+      {
+        "threshold": 0.4,
+        "accepted": 0,
+        "accuracy": null
+      },
+      {
+        "threshold": 0.5,
+        "accepted": 0,
+        "accuracy": null
+      },
+      {
+        "threshold": 0.6,
+        "accepted": 0,
+        "accuracy": null
+      }
+    ],
+    "warning": "Small validation heuristic; probabilities are not calibrated."
+  },
+  "dataset_sha256": "97e5c0b3ab9252279d38e0c8cf89303f76f88e148387cdd044b049a8d0faccee",
+  "encoder": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  }
+}
