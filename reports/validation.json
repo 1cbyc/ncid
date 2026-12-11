@@ -1,0 +1,32 @@
+{
+  "records": 216,
+  "scenario_groups": 108,
+  "splits": {
+    "train": 120,
+    "test": 48,
+    "validation": 24,
+    "challenge": 24
+  },
+  "labels": {
+    "price_enquiry": 20,
+    "bargaining": 20,
+    "availability": 22,
+    "product_details": 20,
+    "delivery_enquiry": 22,
+    "purchase_intent": 22,
+    "payment_enquiry": 22,
+    "order_tracking": 20,
+    "cancellation": 18,
+    "refund_request": 22,
+    "needs_context": 16,
+    "out_of_scope": 16
+  },
+  "language_varieties": {
+    "en-NG": 108,
+    "pcm": 108
+  },
+  "human_reviewed": 0,
+  "cross_split_similarity_warnings": [],
+  "limitation": "Lexical checks do not prove semantic independence or natural language quality.",
+  "dataset_sha256": "97e5c0b3ab9252279d38e0c8cf89303f76f88e148387cdd044b049a8d0faccee"
+}
