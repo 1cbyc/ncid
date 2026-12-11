@@ -20,7 +20,8 @@ Validate the data, test the implementation, and inspect the demo before packagin
 - The local browser check covered desktop and a 390 x 844 simulated mobile viewport, blank-input errors, example messages, keyboard focus, predictions, and multi-intent limitations. The mobile page had no horizontal overflow. This was not a physical-device test.
 - A stopped-server request produced a recoverable connection error. A temporary three-second delay around the real predictor verified disabled controls, read-only input, aria-busy, and recovery after completion.
 - A clean lexical-only environment passed all 45 tests and built and verified the release bundle. The standalone dataset bundle reproduced the lexical baseline.
-- The local Linux ARM64 container installed its dependencies, but image extraction failed with an I/O error during local storage exhaustion. Container startup and hosted deployment remain unverified. A prepared release bundle is not a live dataset or demo.
+- The local Linux ARM64 container started as UID 1000 with a 2 GB memory limit and the pinned encoder cached offline. Health and four invalid-request cases passed. All 48 test labels matched the saved evaluation; the largest score difference was 0.00000012. This verifies runtime consistency, not additional model accuracy.
+- Hosted deployment remains unverified. A prepared release bundle is not a live dataset or demo.
 
 Measured model results are in `reports/evaluation.json`. No real-world accuracy or independent annotation agreement is claimed.
 
