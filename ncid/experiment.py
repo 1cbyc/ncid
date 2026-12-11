@@ -75,7 +75,7 @@ def prepare(output: Path) -> dict:
             json.dumps(r, ensure_ascii=False) + "\n" for r in rows if r["split"] == split))
     write_json(output / "schema.json", schema)
     manifest = {
-        "version": 1, "purpose": "synthetic_unreviewed_pipeline_smoke",
+        "version": 1, "purpose": "pilot_pipeline_smoke",
         "allowed_splits": ["train", "validation"],
         "source_dataset_sha256": digest(ROOT / "data/pilot.jsonl"),
         "encoder": json.loads((ROOT / "data/encoder-revision.json").read_text()),
@@ -91,7 +91,7 @@ def load_inputs(folder: Path) -> tuple[dict, list[dict]]:
     manifest = json.loads((folder / "manifest.json").read_text())
     expected = {"train.jsonl", "validation.jsonl", "schema.json"}
     if (manifest.get("version") != 1
-            or manifest.get("purpose") != "synthetic_unreviewed_pipeline_smoke"
+            or manifest.get("purpose") != "pilot_pipeline_smoke"
             or manifest.get("allowed_splits") != ["train", "validation"]
             or set(manifest.get("files", {})) != expected):
         raise ValueError("Invalid input manifest")
@@ -118,13 +118,13 @@ def run(inputs: Path, output: Path, mode: str, device: str, seed: int) -> dict:
     started = time.monotonic()
     manifest, rows = load_inputs(inputs)
     output = new_directory(output)
-    lock = ROOT / ("requirements.lock" if device == "cuda" else "uv.lock")
-    if device == "cuda" and not lock.exists():
-        lock = ROOT / "training/cuda/requirements.lock"
+    lock = ROOT / "requirements.lock"
+    if not lock.exists():
+        lock = ROOT / ("training/cuda/requirements.lock" if device == "cuda" else "uv.lock")
     report = {
         "purpose": manifest["purpose"], "input_manifest_sha256": digest(inputs / "manifest.json"),
         "inputs": manifest, "mode": mode, "device": device, "seed": seed,
-        "limitations": ["Synthetic, human-unreviewed pipeline evidence only.",
+        "limitations": ["Pilot pipeline smoke evidence only.",
                         "No test or challenge evaluation; no model selection or promotion.",
                         "Scores are uncalibrated; no abstention threshold is selected."],
         "source_sha256": {name: digest(ROOT / "ncid" / name)

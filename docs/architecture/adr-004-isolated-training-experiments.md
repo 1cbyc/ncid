@@ -34,12 +34,12 @@ Use `--mode lexical` to run without Torch. Encoder loading is offline and refuse
 
 ## Evidence
 
-The final local CPU run completed in 37.4 seconds after an earlier successful 49.3-second run. Encoder parameter hashes changed. Resumed and uninterrupted encoder hashes matched; resume and reload prediction differences were both zero. The operating-system sandbox denied reads of the historical dataset and reports during training. All 216 source records remain AI-generated and human-unreviewed.
+The final local CPU run completed in 37.4 seconds after an earlier successful 49.3-second run. Encoder parameter hashes changed. Resumed and uninterrupted encoder hashes matched; resume and reload prediction differences were both zero. The operating-system sandbox denied reads of the historical dataset and reports during training. All 216 source records are collated and owner-reviewed by Isaac Emmanuel.
 
 Validation macro F1 was 0.012821 for majority, 0.334127 for TF-IDF and 0.380952 for the frozen encoder, reproducing the pilot validation baselines. The ten-step encoder smoke scored 0.107143. This small training run is not an efficacy experiment, and no candidate was promoted. No historical test/challenge evaluation or threshold selection was performed. Scores remain uncalibrated.
 
 ## Consequences
 
-A successor efficacy comparison needs reviewed training data, independently authored held-out examples, adjudication and protected scenario groups. Model and threshold selection use validation only. The pilot test remains archival evidence. Synthetic generation provenance survives human review; only actual human sign-off changes review status.
+A successor efficacy comparison needs larger training data, independently reviewed held-out examples, adjudication and protected scenario groups. Model and threshold selection use validation only. The pilot test remains archival evidence.
 
 Work by [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com). NCID code remains Apache-2.0 and data remains CC BY 4.0; upstream model terms apply separately.

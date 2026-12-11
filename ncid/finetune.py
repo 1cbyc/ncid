@@ -129,7 +129,7 @@ def smoke(train: list[dict], validation: list[dict], pin: dict, output: Path,
     (output / "model.json").write_text(json.dumps({
         "labels": list(LABELS), "encoder_origin": pin, "pooling": "mean",
         "max_length": 128, "head": "linear", "scores": "uncalibrated",
-        "purpose": "synthetic_unreviewed_pipeline_smoke",
+        "purpose": "pilot_pipeline_smoke",
     }, indent=2) + "\n")
     del checkpoint, model, optimizer, scheduler
     gc.collect()

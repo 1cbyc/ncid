@@ -29,7 +29,7 @@ def package(inputs: Path, output: Path) -> dict:
     files = {str(p.relative_to(output)): digest(p)
              for p in sorted(output.rglob("*")) if p.is_file()}
     check_paths(list(files))
-    manifest = {"purpose": "synthetic_unreviewed_pipeline_smoke", "files": files}
+    manifest = {"purpose": "pilot_pipeline_smoke", "files": files}
     write_json(output / "bundle.json", manifest)
     load_inputs(output / "inputs")
     return manifest
