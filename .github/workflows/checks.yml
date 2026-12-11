@@ -1,0 +1,25 @@
+name: Pilot checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.11.15'
+      - run: uv sync --frozen --extra dev
+      - run: uv run --no-sync python -m ncid.publication_check
+      - run: uv run --no-sync python -m ncid.data
+      - name: Fit a lexical fixture for release tests
+        run: uv run --no-sync python -m ncid.evaluate
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync ruff check ncid tests
+      - run: uv run --no-sync python -m ncid.package_release --output release/build/ci
+      - run: uv run --no-sync python -m ncid.verify_release release/build/ci

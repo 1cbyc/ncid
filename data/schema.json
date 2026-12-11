@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "text",
+    "labels",
+    "language_variety",
+    "scenario_group",
+    "split",
+    "provenance",
+    "review_status",
+    "human_reviewers",
+    "annotation_note"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ncid-[a-zA-Z0-9_+\\-]+$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S"
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "availability",
+          "bargaining",
+          "cancellation",
+          "delivery_enquiry",
+          "needs_context",
+          "order_tracking",
+          "out_of_scope",
+          "payment_enquiry",
+          "price_enquiry",
+          "product_details",
+          "purchase_intent",
+          "refund_request"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "language_variety": {
+      "enum": [
+        "en-NG",
+        "pcm"
+      ]
+    },
+    "scenario_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test",
+        "challenge"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "curator",
+        "curation_date",
+        "batch",
+        "method"
+      ],
+      "properties": {
+        "source": {
+          "const": "human_collated"
+        },
+        "curator": {
+          "const": "Isaac Emmanuel"
+        },
+        "curation_date": {
+          "const": "2026-12-11"
+        },
+        "batch": {
+          "const": "pilot-v0.1"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "review_status": {
+      "const": "owner_reviewed"
+    },
+    "human_reviewers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "annotation_note": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCID pilot v0.1 record"
+}
