@@ -6,14 +6,30 @@ This starter batch has one scenario pair per label, selected only from the train
 
 ## What to do now
 
-1. Open the local `review-work/starter-v0.1/review.csv`, or reply in chat using the row numbers below.
+1. Open the local `review-work/starter-v0.1-intake/review.csv`, or reply in chat using the row numbers below.
 2. For each row, say **keep**, or supply more natural wording and/or corrected labels. You can mark **unsure**. Do not force a label when context is missing.
 3. Note whether the language sounds natural to you. If another fluent reviewer is needed for a variety, say so.
 4. Give an explicit sign-off only for the rows you actually reviewed. Blank fields are not approval.
 
-Suggested reply: `Row 3: change wording to “…”; label availability; sounds natural.` The CSV includes corrected_text, corrected_labels, naturalness, reviewer_notes, reviewer_id, and review_date columns. Proposed labels remain visible, so this review cannot be used to calculate blind inter-annotator agreement.
+Suggested reply: `Row 3: change wording to “…”; label availability; sounds natural.` In the CSV, set `decision` to `keep`, `change`, or `unsure`. Use `corrected_text`, `corrected_labels` (comma-separated), and `corrected_language_variety` only for a change. Use `natural`, `needs_edit`, or `unsure` for naturalness, a private reviewer alias, and a review date in `YYYY-MM-DD` form. Explain unsure decisions in `reviewer_notes`. Leave every feedback field blank on rows you have not reviewed. Keep the original message and proposal columns unchanged. Proposed labels remain visible, so this review cannot be used to calculate blind inter-annotator agreement.
 
 Feedback will be preserved against the v0.1 hash and incorporated into a new training-data version. The v0.1 test and published measurements must remain unchanged. Future model tuning uses validation, with a fresh independently reviewed test set needed for stronger claims.
+
+## Check a returned worksheet
+
+Create a fresh worksheet in a new local folder. Existing folders are never overwritten:
+
+```sh
+uv run --no-sync python -m ncid.review --starter --output review-work/starter-v0.1-intake
+```
+
+After editing it, check the submission:
+
+```sh
+uv run --no-sync python -m ncid.review --validate-starter review-work/starter-v0.1-intake
+```
+
+The check binds feedback to the current dataset hash and the exact 24 training rows. It rejects edited source proposals, missing or duplicated rows, invalid labels, and incomplete decisions. Its output counts pending, keep, change, and unsure decisions without printing reviewer identities or notes. Passing this check validates the worksheet format; it does not authenticate a reviewer, establish annotation quality, or change any source record. Corrections still need adjudication before use in a new version.
 
 | Row | Proposed label | Proposed variety | Message |
 | --- | --- | --- | --- |
