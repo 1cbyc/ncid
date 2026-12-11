@@ -1,6 +1,6 @@
 # NCID v0.1: measured pilot results
 
-This run uses 216 original AI-generated messages and labels. None have human review. The single-label test has 48 messages in 24 scenario groups, with four messages per class. These results describe this synthetic pilot only.
+This run uses 216 collated pilot messages and labels reviewed by [Isaac Emmanuel](https://nsisong.com). The single-label test has 48 messages in 24 scenario groups, with four messages per class. These results describe this v0.1 pilot only.
 
 ## Comparison
 
@@ -40,7 +40,7 @@ These are proposed language-variety labels, not verified speaker identities. Eac
 | en-NG | 54.2% | 0.462 |
 | pcm | 58.3% | 0.545 |
 
-Do not interpret the small slice difference as evidence that one language is handled better in real use. The paired scenarios and unreviewed renderings are not independent population samples.
+Do not interpret the small slice difference as evidence that one language is handled better in broad production use. Each slice has only 24 paired test messages.
 
 ## Failures worth reviewing
 
@@ -71,4 +71,4 @@ The classifier predicts one label. Top-one membership means that prediction appe
 
 Run the commands in README. The dataset hash, dependency-lock hash, evaluation source hashes, pinned encoder revision, environment, predictions, and confusion matrices are in `reports/evaluation.json`. `reports/selection.json` preserves the validation selection. Package downloads are not part of the measured model run. The experiment used local CPU with two PyTorch threads and no paid inference API.
 
-The next step is fluent-speaker review, beginning with the training-only starter batch. Use future validation data for model changes and obtain an independently authored test set before stronger claims. More compute does not resolve uncertain labels.
+The next step is independent fluent-speaker review to measure inter-annotator agreement, beginning with the training-only starter batch. Use future validation data for model changes and expand the held-out test set before making stronger claims. More compute does not resolve small test support.

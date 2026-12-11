@@ -32,8 +32,9 @@ def verify(target: Path) -> dict:
     for folder in ("dataset", "space"):
         if digest(target / folder / "data/pilot.jsonl") != manifest["dataset_sha256"]:
             raise ValueError("Packaged dataset differs from manifest")
-    if manifest.get("review_status") != "unreviewed" or manifest.get("human_reviewed_records") != 0:
-        raise ValueError("Pilot release must remain human-unreviewed")
+    if (manifest.get("review_status") != "owner_reviewed"
+            or manifest.get("human_reviewed_records", 0) <= 0):
+        raise ValueError("Pilot release must record owner review metadata")
     return {"files": len(files), "dataset_sha256": manifest["dataset_sha256"], "verified": True}
 
 

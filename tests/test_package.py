@@ -14,7 +14,7 @@ def test_package_matches_evaluated_artifact_and_keeps_provenance(tmp_path):
     assert summary["files"] > 15
     rows = [json.loads(line) for line in (target / "dataset/train.jsonl").read_text().splitlines()]
     assert len(rows) == 120
-    assert all(row["review_status"] == "unreviewed" for row in rows)
+    assert all(row["review_status"] == "owner_reviewed" for row in rows)
     assert (target / "space/artifacts/demo.joblib").exists()
     assert not list(target.rglob("*.pyc"))
     assert not list(target.rglob(".env"))

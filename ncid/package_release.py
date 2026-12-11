@@ -86,7 +86,7 @@ def package(target: Path) -> dict:
     check_paths([str(path.relative_to(target)) for path in target.rglob("*")])
     manifest = {
         "dataset_sha256": digest(DATA_PATH),
-        "review_status": "unreviewed", "human_reviewed_records": 0,
+        "review_status": "owner_reviewed", "human_reviewed_records": len(records),
         "publication_status": "prepared_not_published",
         "files": {str(path.relative_to(target)): digest(path)
                   for path in sorted(target.rglob("*")) if path.is_file()},

@@ -39,7 +39,7 @@ def test_oversized_body_and_invalid_json(client):
 
 def test_home_and_health(client):
     assert client.get("/health").json()["status"] == "ok"
-    assert "No human review yet" in " ".join(client.get("/").text.split())
+    assert "Owner-reviewed" in " ".join(client.get("/").text.split())
     assert client.get("/static/style.css").status_code == 200
     page = client.get("/").text
     assert 'href="https://nsisong.com"' in page

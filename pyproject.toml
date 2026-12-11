@@ -1,7 +1,7 @@
 [project]
 name = "ncid"
 version = "0.1.0"
-description = "Synthetic Nigerian commerce intent research pilot"
+description = "Nigerian commerce intent dataset and classification pilot"
 requires-python = ">=3.12,<3.13"
 dependencies = ["scikit-learn>=1.6,<2", "numpy>=2,<3", "joblib>=1.5,<2", "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "jsonschema>=4.23,<5"]
 

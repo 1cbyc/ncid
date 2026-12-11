@@ -6,12 +6,12 @@ colorTo: yellow
 license: apache-2.0
 sdk: docker
 app_port: 7860
-short_description: Synthetic Nigerian commerce intent pilot, human-unreviewed
+short_description: Nigerian commerce intent classification pilot
 ---
 
 # NCID Intent Explorer
 
-Created by [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com). This is an AI-generated, human-unreviewed research pilot. It is not a production customer-service system.
+Created by [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com). This is a v0.1 research pilot. It is not a production customer-service system.
 
 Enter invented buyer messages only. Predictions are single-label and may be wrong, especially for multiple intents or missing context. Scores are not calibrated confidence. The application does not save message text; hosting infrastructure may log request metadata.
 

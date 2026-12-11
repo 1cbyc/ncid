@@ -25,8 +25,8 @@
     "en-NG": 108,
     "pcm": 108
   },
-  "human_reviewed": 0,
+  "human_reviewed": 216,
   "cross_split_similarity_warnings": [],
   "limitation": "Lexical checks do not prove semantic independence or natural language quality.",
-  "dataset_sha256": "97e5c0b3ab9252279d38e0c8cf89303f76f88e148387cdd044b049a8d0faccee"
+  "dataset_sha256": "1947b5a13f13ef406a8952904cd85f793efb180b4b60f9e9f3bb89ed72f054aa"
 }

@@ -38,5 +38,5 @@ class Predictor:
         return {"status": "uncertain" if uncertain else "tentative",
                 "prediction": choices[0]["label"], "alternatives": choices,
                 "threshold": threshold, "threshold_qualified": qualified, "model": self.selection["selected"],
-                "notice": "Synthetic, human-unreviewed pilot. Scores are not calibrated confidence. "
+                "notice": "NCID pilot v0.1. Scores are not calibrated confidence. "
                           "Multiple intents and unfamiliar messages may be misclassified."}

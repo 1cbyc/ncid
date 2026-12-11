@@ -99,7 +99,7 @@ fetch("/api/summary")
   })
   .then((data) => {
     document.querySelector("#summary").textContent =
-      `${data.records} synthetic examples. ${data.human_reviewed} human-reviewed. Selected model: ${data.model}. Macro F1: ${data.macro_f1.toFixed(3)} across ${data.test_records} held-out synthetic test messages.`;
+      `${data.records} collated examples (${data.human_reviewed} owner-reviewed). Selected model: ${data.model}. Macro F1: ${data.macro_f1.toFixed(3)} across ${data.test_records} held-out test messages.`;
   })
   .catch(() => {
     document.querySelector("#summary").textContent =

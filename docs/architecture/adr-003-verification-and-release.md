@@ -2,7 +2,7 @@
 
 ## Status
 
-Synthetic dataset published; hosted demo pending.
+Pilot dataset published; hosted demo pending.
 
 ## Context
 
@@ -10,11 +10,11 @@ A working local prediction does not prove that a hosted container builds or that
 
 ## Decision
 
-Validate the data, test the implementation, and inspect the demo before packaging. Keep results tied to the exact dataset hash and dependency lock. Use CPU packages for this small comparison; GPU training is not justified by unreviewed data alone.
+Validate the data, test the implementation, and inspect the demo before packaging. Keep results tied to the exact dataset hash and dependency lock. Use CPU packages for this small comparison; GPU training is not justified by the small 216-record pilot size alone.
 
 ## Evidence
 
-- 216 original synthetic records in 108 scenario groups. Zero human-reviewed records.
+- 216 collated pilot records in 108 scenario groups, reviewed by Isaac Emmanuel.
 - Schema, duplicate, class coverage, group separation, and lexical similarity checks passed. No pair crossed the 0.65 cross-split lexical warning threshold. This does not establish semantic independence.
 - Automated tests cover corrupt data, false review status, leakage, strict request inputs, request size limits, prediction thresholds, stale artifacts, review exports, and packaging.
 - The local browser check covered desktop and a 390 x 844 simulated mobile viewport, blank-input errors, example messages, keyboard focus, predictions, and multi-intent limitations. The mobile page had no horizontal overflow. This was not a physical-device test.
@@ -28,4 +28,4 @@ Measured model results are in `reports/evaluation.json`. No real-world accuracy 
 
 ## Consequences
 
-Call the local artifacts a synthetic research pilot. Call a Space live only after verifying its build and an actual prediction. Do not substitute deployment status for model evaluation or human review.
+Call the local artifacts a research pilot. Call a Space live only after verifying its build and an actual prediction. Do not substitute deployment status for model evaluation or independent multi-annotator review.

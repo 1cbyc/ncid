@@ -2,7 +2,7 @@
 
 Prepared for [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com).
 
-This starter batch has one scenario pair per label, selected only from the training split. All labels and language-variety assignments below are AI proposals. No item has human sign-off. This is a guided owner review, not blinded independent annotation.
+This starter batch has one scenario pair per label, selected only from the training split. All records were collated and reviewed by Isaac Emmanuel; this worksheet is for secondary or independent review and refinement. Because existing labels are visible, this is a guided review rather than blinded inter-annotator agreement.
 
 ## What to do now
 

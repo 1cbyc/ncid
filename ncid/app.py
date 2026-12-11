@@ -57,7 +57,7 @@ def create_app(predictor=None) -> FastAPI:
         app.state.predictor = predictor if predictor is not None else Predictor.load()
         yield
 
-    app = FastAPI(title="NCID synthetic pilot", lifespan=lifespan, docs_url=None, redoc_url=None)
+    app = FastAPI(title="NCID intent pilot", lifespan=lifespan, docs_url=None, redoc_url=None)
     app.add_middleware(BodyLimit)
 
     @app.middleware("http")
@@ -86,7 +86,8 @@ def create_app(predictor=None) -> FastAPI:
     def summary():
         report = json.loads((ROOT / "reports/evaluation.json").read_text())
         name = report["selection"]["selected"]
-        return {"records": report["validation"]["records"], "human_reviewed": 0,
+        return {"records": report["validation"]["records"],
+                "human_reviewed": report["validation"]["human_reviewed"],
                 "test_records": report["validation"]["splits"]["test"],
                 "model": name, "macro_f1": report["models"][name]["test"]["macro_f1"],
                 "limitations": report["limitations"]}

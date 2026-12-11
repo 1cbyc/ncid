@@ -150,10 +150,12 @@ def run(include_encoder: bool, output: Path) -> dict:
                                      for name in (["numpy", "scikit-learn", "fastapi"] +
                                                   (["sentence-transformers", "torch", "transformers",
                                                     "huggingface-hub"] if include_encoder else []))}},
-        "limitations": ["All text and labels are AI-generated and human-unreviewed.",
-                        "Test scenarios are group-held-out but not independently authored.",
-                        "Small balanced synthetic results do not estimate real-world performance.",
-                        "Multi-intent detection is not supported by this single-label classifier."],
+        "limitations": [
+            "Collated and reviewed by a single author; independent multi-annotator agreement is not yet measured.",
+            "Test scenarios are group-held-out but come from the same collation batch.",
+            "Small balanced pilot results do not estimate broad production performance.",
+            "Multi-intent detection is not supported by this single-label classifier.",
+        ],
     }
     for name, model in models.items():
         result = {split: summarize(splits[split], probabilities[name][split], model.classes_,
