@@ -11,6 +11,7 @@ PUBLIC_DOCUMENTS = (
     "RESULTS.md", "MODEL-CARD.md",
     "architecture/README.md", "architecture/adr-001-grouped-evaluation.md",
     "architecture/adr-002-public-artifacts.md", "architecture/adr-003-verification-and-release.md",
+    "architecture/adr-004-isolated-training-experiments.md",
 )
 PUBLIC_CODE = (
     "__init__.py", "app.py", "data.py", "evaluate.py", "package_release.py", "predict.py",

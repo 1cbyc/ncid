@@ -1,0 +1,8 @@
+torch==2.7.1+cu128
+sentence-transformers==5.7.0
+transformers==5.27.1
+scikit-learn==1.10.0
+numpy==2.4.6
+joblib==1.5.3
+jsonschema==4.26.0
+fastapi==0.135.2
