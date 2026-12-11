@@ -17,4 +17,4 @@ Enter invented buyer messages only. Predictions are single-label and may be wron
 
 Read the [dataset card](docs/DATASET-CARD.md), [annotation policy](docs/ANNOTATION.md), [measured results](docs/RESULTS.md), and [model card](docs/MODEL-CARD.md) in this bundle. Code and classifier terms are in [LICENSE](LICENSE); dataset terms are in [data/LICENSE](data/LICENSE). The demo uses a locally fitted classifier and, if selected on validation, a pinned third-party sentence encoder. It does not call paid inference APIs.
 
-Deployment is pending repository write access. Do not present this prepared bundle as a live Space until its build and prediction endpoint have been verified.
+The dataset is [published](https://huggingface.co/datasets/1cbyc/ncid). Demo deployment is blocked by Hugging Face’s paid-plan requirement for Docker Spaces; no subscription has been purchased. Do not present this prepared bundle as a live Space until its build and prediction endpoint have been verified.

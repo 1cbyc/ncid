@@ -6,7 +6,7 @@ Created by [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsiso
 
 A **216-message original synthetic pilot** is implemented, with a schema, annotation policy, group-separated splits, reproducible evaluation, and a local interactive demo. **Zero records have been human-reviewed.** These are AI-proposed texts and labels, not authentic customer conversations or a representative benchmark.
 
-The project is a research draft. A Hugging Face dataset and Space bundle can be prepared locally; no live Hugging Face release is claimed. See [verification](docs/architecture/adr-003-verification-and-release.md) for what was actually tested and current publication blockers.
+The [synthetic dataset is published on Hugging Face](https://huggingface.co/datasets/1cbyc/ncid). The demo is verified locally but is not hosted yet. This remains a human-unreviewed research pilot. See [verification](docs/architecture/adr-003-verification-and-release.md) for what was actually tested and current publication blockers.
 
 ## Start here
 
