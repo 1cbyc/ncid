@@ -33,9 +33,9 @@ No tested threshold met the validation rule of at least six accepted examples an
 
 ## Language slices
 
-These are proposed language-variety labels, not verified speaker identities. Each slice contains only 24 test messages.
+These are text-level language-variety labels, not speaker identities. Each slice contains only 24 test messages.
 
-| Proposed variety | Accuracy | Macro F1 |
+| Language variety | Accuracy | Macro F1 |
 | --- | ---: | ---: |
 | en-NG | 54.2% | 0.462 |
 | pcm | 58.3% | 0.545 |
@@ -44,7 +44,7 @@ Do not interpret the small slice difference as evidence that one language is han
 
 ## Failures worth reviewing
 
-| Message | Proposed label | Selected model prediction |
+| Message | Expected label | Selected model prediction |
 | --- | --- | --- |
 | That shoe money wey you write, tax don join am? | price_enquiry | bargaining |
 | I am buying six bags; can you give me a bulk discount? | bargaining | price_enquiry |
@@ -59,7 +59,7 @@ The request to remove an extra charge is itself a useful annotation question: wi
 
 ## Multi-intent challenge
 
-The classifier predicts one label. Top-one membership means that prediction appears anywhere in the proposed label list; it does not measure whether all intents were detected.
+The classifier predicts one label. Top-one membership means that prediction appears anywhere in the expected label list; it does not measure whether all intents were detected.
 
 | Model | Top-one membership, 24 challenge messages |
 | --- | ---: |

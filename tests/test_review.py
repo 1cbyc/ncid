@@ -5,7 +5,7 @@ import pytest
 from ncid.review import export_review
 
 
-def test_blinded_export_omits_proposed_annotations_and_preserves_work(tmp_path):
+def test_blinded_export_omits_existing_annotations_and_preserves_work(tmp_path):
     output = tmp_path / "review"
     export_review(output)
     with (output / "blind-review.csv").open() as stream:
@@ -29,8 +29,8 @@ def test_starter_is_train_only_and_covers_every_label_and_variety(tmp_path):
     train_ids = {r["id"] for r in read_records() if r["split"] == "train"}
     assert len(rows) == 24
     assert {r["id"] for r in rows} <= train_ids
-    assert {r["proposed_labels"] for r in rows} == set(LABELS)
-    assert {r["proposed_language_variety"] for r in rows} == {"en-NG", "pcm"}
+    assert {r["current_labels"] for r in rows} == set(LABELS)
+    assert {r["current_language_variety"] for r in rows} == {"en-NG", "pcm"}
     assert all(not r["corrected_labels"] for r in rows)
 
 

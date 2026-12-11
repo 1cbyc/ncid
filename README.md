@@ -10,7 +10,7 @@ The [dataset is published on Hugging Face](https://huggingface.co/datasets/1cbyc
 
 ## Start here
 
-- **Independent review:** review [24 training messages](docs/REVIEW-STARTER.md), using the editable CSV generated with `python -m ncid.review --starter`. Correct wording and labels or mark uncertain items. Unreviewed rows stay blank.
+- **Independent review:** review [24 training messages](docs/REVIEW-STARTER.md), using the editable CSV generated with `python -m ncid.review --starter`. Suggest wording or label refinements, or mark uncertain items. Blank rows stay unchanged.
 - [Annotation policy](docs/ANNOTATION.md): ten commerce intents plus `needs_context` and `out_of_scope`.
 - [Dataset card](docs/DATASET-CARD.md): provenance, splits, limitations, and licensing.
 - [Experiment protocol](docs/architecture/adr-001-grouped-evaluation.md): fixed baselines, validation-only selection, and test reporting.
@@ -30,7 +30,7 @@ uv run --no-sync python -m ncid.evaluate --encoder
 uv run --no-sync uvicorn ncid.app:app --host 127.0.0.1 --port 7860 --no-access-log --limit-concurrency 8
 ```
 
-Open http://127.0.0.1:7860. Use invented messages only. The demo shows tentative readings and alternatives, never executes commerce actions, and does not persist input text. Scores are not calibrated confidence. Multiple intents are not fully detected by the single-label classifier.
+Open http://127.0.0.1:7860. Use sample messages only and do not enter private customer data. The demo shows tentative readings and alternatives, never executes commerce actions, and does not persist input text. Scores are not calibrated confidence. Multiple intents are not fully detected by the single-label classifier.
 
 For a lightweight lexical-only run, omit the encoder extra and `--encoder`, and use `--output reports/baseline-only`. This replaces local demo artifacts with the baseline; rerun the full comparison before release packaging. Only load trusted locally generated joblib files.
 
