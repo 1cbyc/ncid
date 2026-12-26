@@ -4,3 +4,4 @@
 - [ADR-002: Public artifacts](adr-002-public-artifacts.md)
 - [ADR-003: Verification and release](adr-003-verification-and-release.md)
 - [ADR-004: Isolated training experiments](adr-004-isolated-training-experiments.md)
+- [ADR-005: Review workbench, v0.2 draft pool, calibration, and edge demo](adr-005-review-workbench-and-edge-demo.md)

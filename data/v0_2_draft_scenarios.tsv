@@ -1,0 +1,97 @@
+# intent	phenomena	en-NG	second_variant	second_variety
+availability	shorthand	Do u still have the 20000mAh Oriamo powerbank in stock?	Oga u still get that 20k Oriamo powerbank abi e don finish?	code_switched
+availability	code_switching	Is the size 43 brown suede loafer available right now?	Biko size 43 brown suede loafer still dey ground?	code_switched
+availability	negation	I am not asking for the price yet, just tell me if the navy ankara tote is in stock.	I never ask price o, just yarn me if that navy ankara bag still dey.	pcm
+availability	delivery_location	Do you have the matte black air fryer in your Ikeja store today?	Una get that matte black air fryer for una Ikeja shop today?	pcm
+availability	shorthand,typo	Pls is the 128gb redmi phone avilable in green?	Abeg dat 128gb redmi phone dey for green colour?	pcm
+availability	bulk_order	Can you supply twenty pieces of the plain white cotton polo?	You fit get twenty pieces of that plain white polo for me?	pcm
+bargaining	price_haggling,code_switching	Please can I pay 18k for the leather wristwatch instead of 22k?	Biko make I drop 18k for that leather wristwatch instead of 22k?	code_switched
+bargaining	price_haggling,shorthand	Boss whats ur very last price for the standing fan?	Oga wetin be your final last price for that standing fan jare?	code_switched
+bargaining	bulk_order,price_haggling	If I take three cartons of the groundnut oil will you reduce the unit price?	If I carry three carton of the groundnut oil you go comot small money?	pcm
+bargaining	price_haggling	That 35k is on the high side, can we meet at 30k?	That 35k too cost abeg, make we settle for 30k na.	pcm
+bargaining	price_haggling,social_greeting	Good morning, I am a returning customer, please give me a small discount on the sneakers.	Morning boss, I dey patronize una well, abeg dash me small discount for the canvas.	pcm
+bargaining	price_haggling,shorthand	Can u knock 3k off if I come pick up the microwave myself?	You fit remove 3k if I waka come carry the microwave by myself?	pcm
+cancellation	negation	Please cancel the blue bedsheet order I placed this morning, I no longer need it.	Abeg cancel that blue bedsheet order wey I drop this morning, I no want am again.	pcm
+cancellation	shorthand	Pls stop the dispatch for order 4812, I want to cancel it now.	Abeg hold rider for order 4812, make we cancel the whole thing.	pcm
+cancellation	code_switching	Kindly remove the extra face serum from my cart before you pack it.	Jare comot that extra face serum from my order before una pack am.	code_switched
+cancellation	negation	Do not send the generator cable anymore, I have changed my mind.	No send that generator wire again o, my mind don change.	pcm
+cancellation	shorthand	Cancel my wig pre-order, I cannot wait till next month.	Abeg cancel my wig pre-order, I no fit wait reach next month.	pcm
+cancellation	code_switching	Please call off the shoe reservation under my name.	Biko cancel the shoe wey you keep for my name.	code_switched
+delivery_enquiry	delivery_location	How much is dispatch delivery to Lekki Phase 1?	How much rider dey collect reach Lekki Phase 1?	pcm
+delivery_enquiry	delivery_location,shorthand	Do u do same-day delivery to Wuse 2 in Abuja?	Una dey run same-day waybill enter Wuse 2 for Abuja?	code_switched
+delivery_enquiry	delivery_location	Can I pick up the order at your Yaba office instead of paying for a rider?	I fit come carry am for una Yaba office make I no pay dispatch?	pcm
+delivery_enquiry	delivery_location	How many days does GIG waybill to Port Harcourt usually take?	How many days GIG waybill to PH dey normally take?	pcm
+delivery_enquiry	delivery_location,typo	Do u deliver to Ibadan via motor park waybill?	Una dey send goods go Ibadan through park waybill?	pcm
+delivery_enquiry	delivery_location	What time does your Ajah dispatch rider usually leave?	Which time una Ajah rider dey comot for morning?	pcm
+needs_context	ambiguous_reference	How about the second one you posted on your status?	That second one wey you post for status nko?	pcm
+needs_context	ambiguous_reference,shorthand	Yes please, the bigger one.	Yes abeg, the big one.	pcm
+needs_context	ambiguous_reference	I meant the brown shade from earlier.	Na the brown colour wey I talk before I mean.	pcm
+needs_context	ambiguous_reference	Wait, is that the one?	Wait first, na that one be am?	pcm
+needs_context	ambiguous_reference,code_switching	What of mine from yesterday?	Biko my own from yesterday nko?	code_switched
+needs_context	ambiguous_reference	Send the other picture again.	Abeg resend that other snap.	pcm
+order_tracking	negation	I am not cancelling my order, I just want to know where the rider is now.	I no dey cancel o, I just wan know where rider don reach.	pcm
+order_tracking	delivery_location	Has the waybill to Kano left the park yet?	That Kano waybill don comot for park?	pcm
+order_tracking	shorthand	Pls send the dispatch rider phone number for my Garki delivery.	Abeg drop rider number for my Garki parcel.	pcm
+order_tracking	shorthand	My tracking link for order 9021 has not updated since Tuesday.	My tracking link for order 9021 never move since Tuesday.	pcm
+order_tracking	code_switching	Did you hand my package to the Surulere rider this afternoon?	Oga you don give Surulere rider my load this afternoon?	code_switched
+order_tracking	delivery_location	It is past 5pm and I still have not received the groceries I paid for at noon.	Time don pass 5pm and I never see the foodstuff wey I pay for since afternoon.	pcm
+out_of_scope	social_greeting	Happy Sunday to you and your family!	Happy Sunday boss, how weekend dey go?	pcm
+out_of_scope	code_switching	Please follow back my thrift page so we can grow together.	Abeg follow my thrift page back make we support each other.	pcm
+out_of_scope	shorthand	Are you hiring a social media manager for your store?	Una dey find person wey go manage una Instagram page?	pcm
+out_of_scope	social_greeting,code_switching	Long time no see, hope business is moving well!	E don tey o, I hope market dey move well well!	code_switched
+out_of_scope	typo	Wrong chat sorry, I meant to message my tailor.	Sorry o, na wrong chat, na my tailor I wan text.	pcm
+out_of_scope	social_greeting	Good evening, please do you know any good plumber around Festac?	Evening o, abeg you sabi any beta plumber for Festac side?	pcm
+payment_enquiry	payment_channel,code_switching	Please send your bank account details so I can make a transfer.	Abeg drop your aza make I run transfer.	code_switched
+payment_enquiry	payment_channel	Do you accept payment on delivery within Lagos Island?	Una dey allow pay on delivery for Lagos Island?	pcm
+payment_enquiry	payment_channel,shorthand	Can I pay with a POS card when I come for pickup?	I fit use ATM card for POS when I come collect am?	pcm
+payment_enquiry	payment_channel	I just sent the transfer receipt, have you seen the alert?	I don send transfer receipt, alert don enter?	pcm
+payment_enquiry	payment_channel	Do you allow half deposit now and balance upon delivery?	I fit pay half now come balance when rider bring am?	pcm
+payment_enquiry	payment_channel,shorthand	Is your OPay account still the one for transfers?	Na still una OPay account we dey transfer money enter?	pcm
+price_enquiry	shorthand,typo	Hw mch is the 10kg royal stallion rice?	How much be 10kg royal stallion rice now?	pcm
+price_enquiry	social_greeting	Hello, what is the price of the cordless rechargeable clipper?	Hello boss, how much una dey sell that rechargeable clipper?	pcm
+price_enquiry	bulk_order	How much is a full dozen of the scented soy candles?	How much for one full dozen of the scented candle?	pcm
+price_enquiry	negation	I am not bargaining, I just want to know if the 45k covers the charger too.	I no dey price am, I just wan know if that 45k carry charger join.	pcm
+price_enquiry	code_switching	Please how much is the 6-inch bentocake without toppings?	Biko how much be the 6-inch bento cake without extra toppings?	code_switched
+price_enquiry	shorthand	Pls confirm total cost for two bottles of the shea butter.	Abeg wetin be total money for two bottle of the shea butter?	pcm
+product_details	negation	I know it is in stock, I want to know if the watch strap is genuine leather.	I sabi say e dey ground, na whether the watch belt be original leather I dey ask.	pcm
+product_details	shorthand	Does the solar fan come with a 12-month warranty and spare battery?	That solar fan get one year warranty and extra battery?	pcm
+product_details	code_switching	What is the exact wattage of this electric kettle?	Oga how many watts this electric kettle dey use?	code_switched
+product_details	typo	Is the sheer foundation suitable for oily skin without oxidizing?	This foundation go fit oily skin without turning dark?	pcm
+product_details	shorthand	How long does the rechargeable lamp stay on after a full charge?	How many hours that rechargeable lamp dey last if light full am?	pcm
+product_details	code_switching	Is this lace fabric five yards or four yards per bundle?	Abeg this lace na five yards abi four yards dey inside one bundle?	pcm
+purchase_intent	shorthand	I want to buy two packs of the plantain chips, please book my order.	I wan buy two pack of the plantain chips, abeg book am for me.	pcm
+purchase_intent	code_switching	Keep one medium black hoodie for me, I am taking it today.	Keep one medium black hoodie for me jare, I dey carry am today.	code_switched
+purchase_intent	bulk_order	Go ahead and confirm my order for five boxes of the ginger tea.	Confirm my order for five carton of the ginger tea right now.	pcm
+purchase_intent	delivery_location	I will take the white sneakers in size 42, deliver to Victoria Island.	I dey take the white canvas size 42, send am come VI.	pcm
+purchase_intent	social_greeting	Good afternoon, I am ready to place an order for the 5L palm oil keg.	Afternoon boss, I ready to order one 5L palm oil keg now.	pcm
+purchase_intent	shorthand	Sign me up for the weekend perfume combo pack.	Add my name for that weekend perfume combo, I dey buy am.	pcm
+refund_request	negation	Do not send a replacement, just refund my 15k to my GTBank account.	No send another one abeg, just return my 15k enter my GTBank.	pcm
+refund_request	payment_channel	My transfer was debited twice, please reverse the duplicate 12k.	Bank debit me two times for the transfer, abeg refund the extra 12k.	pcm
+refund_request	shorthand	The blender arrived cracked and I sent it back, when will I get my money back?	The blender come with crack and I don return am, when my money go enter?	pcm
+refund_request	code_switching	Since the size I paid for is out of stock, kindly refund my money.	Since the size wey I pay for don finish, biko send my money back.	code_switched
+refund_request	payment_channel	I returned the damaged trousers yesterday, please credit my Kuda account.	I don return the torn trouser since yesterday, abeg refund enter my Kuda.	pcm
+refund_request	negation	I do not want store credit, I need a cash refund for the missing item.	I no want store credit o, na my money back I want for the item wey miss.	pcm
+availability,price_enquiry	shorthand	Is the 500GB SSD in stock and how much is it?	Una get 500GB SSD for ground and how much be am?	pcm
+delivery_enquiry,price_enquiry	delivery_location	How much is the 3-piece luggage set and what is delivery to Enugu?	How much be the 3-piece box and how much waybill go Enugu?	pcm
+payment_enquiry,purchase_intent	payment_channel,code_switching	I will take two bottles of the perfume, send your account number.	I dey carry two bottle of the perfume, drop your aza.	code_switched
+cancellation,refund_request	negation	Please cancel my delayed shoe order and refund what I paid.	Abeg cancel my shoe order wey don delay and return my money.	pcm
+bargaining,purchase_intent	price_haggling	If you agree to 25k for the handbag, book it for me right now.	If you gree 25k for the handbag, book am for me sharp sharp.	pcm
+availability,delivery_enquiry	delivery_location	Do you have the XL jersey in stock and can it reach Abuja by Friday?	XL jersey still dey ground and e fit reach Abuja before Friday?	pcm
+price_enquiry,product_details	shorthand	How much is the portable iron and is it dual voltage?	How much be that small iron and e fit work for both voltage?	pcm
+bargaining,delivery_enquiry	price_haggling,delivery_location	Can you reduce the price to 14k and include free delivery to Ikeja?	You fit bring am down to 14k make delivery to Ikeja join free?	pcm
+order_tracking,refund_request	shorthand	Where is my parcel from last week, or should I ask for a refund?	Where my parcel since last week dey, abi make una refund my money?	pcm
+availability,product_details	code_switching	Do you still have the wireless mic and does it work with iPhone 15?	That wireless mic still dey and e dey work with iPhone 15?	pcm
+delivery_enquiry,payment_enquiry	delivery_location,payment_channel	How much is delivery to Surulere and do you accept pay on delivery?	How much dispatch go Surulere and una dey collect pay on delivery?	pcm
+availability,bargaining	price_haggling	Is the black tote still available and can I get it for 16k?	That black tote bag still dey and I fit pay 16k?	pcm
+payment_enquiry,price_enquiry	payment_channel	What is the total for three jars of honey and can I pay via OPay?	How much be three jar of honey and I fit transfer to OPay?	pcm
+delivery_enquiry,purchase_intent	delivery_location	I want to order the airbuds, how soon can your rider reach Lekki?	I wan buy the airbuds, how fast rider fit reach Lekki?	pcm
+cancellation,order_tracking	shorthand	Has my order been dispatched yet, because if not please cancel it.	Rider don carry my package abi make I cancel am now?	pcm
+product_details,purchase_intent	shorthand	Confirm if the kettle is stainless steel and reserve one for me.	Tell me if the kettle be stainless steel make you keep one for me.	pcm
+availability,payment_enquiry	payment_channel	Is the white abaya available and can I pay half deposit now?	White abaya still dey ground and I fit drop half payment first?	pcm
+bargaining,payment_enquiry	price_haggling,payment_channel	If you take 9k for the sunglasses, send your bank details immediately.	If you go collect 9k for the shades, drop account number sharp sharp.	pcm
+availability,delivery_enquiry,price_enquiry	delivery_location,shorthand	Do u have the 2L thermos, hw mch is it, and how much to ship to Benin?	Una get 2L flask, how much be am, and how much waybill go Benin?	pcm
+bargaining,delivery_enquiry,purchase_intent	price_haggling,delivery_location	Reduce the belt to 8k, confirm delivery cost to Yaba, and book one for me.	Bring the belt down to 8k, tell me Yaba dispatch fee, make you book one.	pcm
+price_enquiry,purchase_intent	bulk_order	How much is a carton of the malt drinks and book two cartons for me.	How much be one carton of malt and reserve two carton for me.	pcm
+availability,purchase_intent	code_switching	If the olive green cap is available, put me down for one today.	If that olive green face cap still dey, write my name for one today.	pcm
+delivery_enquiry,product_details	delivery_location	Does the desk chair come assembled and how much is delivery to Ikoyi?	The office chair dey come coupled already and how much dispatch go Ikoyi?	pcm
+payment_enquiry,refund_request	payment_channel	I got debited twice on POS, how do I get a refund for the extra charge?	POS debit me two times, how una go take refund the extra money?	pcm

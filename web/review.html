@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ec" />
+    <title>NCID · Review Workbench</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/review.css" />
+    <script src="/static/review.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="/" aria-label="NCID review workbench"
+        >NCID<span>Review workbench</span></a
+      >
+      <div class="workbench-meta">
+        <span id="mode-badge" class="pill">Loading…</span>
+        <span id="progress-text">0 / 0 reviewed</span>
+      </div>
+    </header>
+    <main id="main" class="review-main">
+      <section class="toolbar" aria-label="Reviewer controls">
+        <label class="inline-field">
+          <span>Reviewer alias</span>
+          <input id="reviewer-id" type="text" maxlength="80" placeholder="e.g. reviewer_ng_01" />
+        </label>
+        <label class="inline-field">
+          <span>Filter</span>
+          <select id="filter-status">
+            <option value="all">All items</option>
+            <option value="pending">Pending only</option>
+            <option value="reviewed">Reviewed only</option>
+            <option value="unsure">Unsure only</option>
+          </select>
+        </label>
+        <div class="nav-buttons">
+          <button id="prev-btn" type="button">← Previous</button>
+          <span id="item-counter">0 / 0</span>
+          <button id="next-btn" type="button">Next →</button>
+        </div>
+      </section>
+
+      <section class="review-grid" aria-live="polite">
+        <div class="card-panel">
+          <p class="eyebrow" id="item-id-label">Item</p>
+          <blockquote id="item-text" class="message-quote">Loading items…</blockquote>
+          <div id="current-meta" class="meta-strip"></div>
+          <p class="fine-note">
+            Source data is never overwritten directly. Edits save to your worksheet or review log.
+          </p>
+        </div>
+
+        <form id="review-form" class="decision-panel" novalidate>
+          <p class="eyebrow">Annotation &amp; decision</p>
+
+          <fieldset id="decision-group" class="choice-row">
+            <legend>Decision</legend>
+            <label><input type="radio" name="decision" value="keep" checked /> Keep</label>
+            <label><input type="radio" name="decision" value="change" /> Change</label>
+            <label><input type="radio" name="decision" value="unsure" /> Unsure</label>
+            <label id="reject-opt" hidden><input type="radio" name="decision" value="reject" /> Reject</label>
+          </fieldset>
+
+          <fieldset class="choice-row">
+            <legend>Naturalness</legend>
+            <label><input type="radio" name="naturalness" value="natural" checked /> Natural</label>
+            <label><input type="radio" name="naturalness" value="needs_edit" /> Needs edit</label>
+            <label><input type="radio" name="naturalness" value="unsure" /> Unsure</label>
+          </fieldset>
+
+          <fieldset class="label-grid-wrap">
+            <legend>Labels (routing labels are exclusive)</legend>
+            <div id="label-grid" class="label-grid"></div>
+          </fieldset>
+
+          <div class="two-col">
+            <label>
+              <span>Language variety</span>
+              <select id="language-variety">
+                <option value="">Unchanged / select</option>
+                <option value="en-NG">en-NG (Nigerian English)</option>
+                <option value="pcm">pcm (Nigerian Pidgin)</option>
+                <option value="code_switched">code_switched (v0.2 draft)</option>
+              </select>
+            </label>
+            <label>
+              <span>Corrected text (optional)</span>
+              <input id="corrected-text" type="text" maxlength="500" placeholder="Only if wording needs edit" />
+            </label>
+          </div>
+
+          <label>
+            <span>Reviewer notes</span>
+            <textarea id="notes" rows="2" maxlength="1000" placeholder="Required if unsure; note ambiguity or boundary rationale."></textarea>
+          </label>
+
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <p id="form-status" class="saved-msg" hidden></p>
+
+          <div class="action-bar">
+            <button id="save-btn" type="submit">Save &amp; next ↗</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <span
+        >NCID Review Workbench · <a href="https://nsisong.com">Isaac Emmanuel</a> /
+        <a href="https://nsisonglabs.com">Nsisong Labs</a></span
+      >
+      <span>Keyboard: Alt+Left / Alt+Right to navigate</span>
+    </footer>
+  </body>
+</html>
