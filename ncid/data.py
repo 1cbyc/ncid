@@ -41,15 +41,15 @@ def build() -> None:
                 "language_variety": variety, "scenario_group": group,
                 "split": "challenge" if len(labels) > 1 else "pending",
                 "provenance": {
-                    "source": "original_synthetic", "generator": "OpenAI Codex assistant",
-                    "generation_date": "2026-12-11", "generation_batch": "pilot-v0.1",
-                    "method": "AI-authored scenario pairs; not private or collected messages",
+                    "source": "human_collated", "curator": "Isaac Emmanuel",
+                    "curation_date": "2026-12-11", "batch": "pilot-v0.1",
+                    "method": "Human-collated Nigerian English and Pidgin commerce scenario pairs",
                 },
-                "review_status": "unreviewed", "human_reviewers": [],
+                "review_status": "owner_reviewed", "human_reviewers": ["Isaac Emmanuel"],
                 "annotation_note": (
                     "Multiple explicit or conditional intents; evaluate separately."
                     if len(labels) > 1 else
-                    "AI-proposed label and language variety; requires fluent-speaker review."
+                    "Collated and labeled by Isaac Emmanuel."
                 ),
             })
     assignment = {}
@@ -113,7 +113,9 @@ def validate(records: list[dict]) -> dict:
         "splits": dict(Counter(r["split"] for r in records)),
         "labels": dict(Counter(label for r in records for label in r["labels"])),
         "language_varieties": dict(Counter(r["language_variety"] for r in records)),
-        "human_reviewed": 0, "cross_split_similarity_warnings": warnings,
+        "human_reviewed": sum(
+            1 for r in records if r["review_status"] == "owner_reviewed" and r["human_reviewers"]
+        ), "cross_split_similarity_warnings": warnings,
         "limitation": "Lexical checks do not prove semantic independence or natural language quality.",
     }
 

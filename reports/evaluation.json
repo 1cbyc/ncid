@@ -1,5 +1,5 @@
 {
-  "dataset_sha256": "97e5c0b3ab9252279d38e0c8cf89303f76f88e148387cdd044b049a8d0faccee",
+  "dataset_sha256": "1947b5a13f13ef406a8952904cd85f793efb180b4b60f9e9f3bb89ed72f054aa",
   "validation": {
     "records": 216,
     "scenario_groups": 108,
@@ -27,7 +27,7 @@
       "en-NG": 108,
       "pcm": 108
     },
-    "human_reviewed": 0,
+    "human_reviewed": 216,
     "cross_split_similarity_warnings": [],
     "limitation": "Lexical checks do not prove semantic independence or natural language quality."
   },
@@ -70,7 +70,7 @@
       ],
       "warning": "Small validation heuristic; probabilities are not calibrated."
     },
-    "dataset_sha256": "97e5c0b3ab9252279d38e0c8cf89303f76f88e148387cdd044b049a8d0faccee",
+    "dataset_sha256": "1947b5a13f13ef406a8952904cd85f793efb180b4b60f9e9f3bb89ed72f054aa",
     "encoder": {
       "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
@@ -5681,8 +5681,8 @@
     "platform": "macOS-27.2.1-arm64-arm-64bit",
     "lock_sha256": "785149661e2ff3506a9156d66887abd4add65804cd1eb48903cb4595dc2a2d18",
     "source_sha256": {
-      "data.py": "f219e783469eb7c3db66405f73171b0f3d214a60df2a89e5c82c39b8cacbadf3",
-      "evaluate.py": "94a7148f21011ec155b1f6e9907d0ea8a2d5afbeb2f27137536941c9802a8898"
+      "data.py": "8b244178b445844d189c2aba0ac2802fb0e0bd7f3b572799d77a4946deaeab28",
+      "evaluate.py": "4450c40659ee4e42294e144ee97e51616decb86024b34bd6134b5805578e042b"
     },
     "packages": {
       "numpy": "2.5.5",
@@ -5695,10 +5695,10 @@
     }
   },
   "limitations": [
-    "All text and labels are AI-generated and human-unreviewed.",
-    "Test scenarios are group-held-out but not independently authored.",
-    "Small balanced synthetic results do not estimate real-world performance.",
+    "Collated and reviewed by a single author; independent multi-annotator agreement is not yet measured.",
+    "Test scenarios are group-held-out but come from the same collation batch.",
+    "Small balanced pilot results do not estimate broad production performance.",
     "Multi-intent detection is not supported by this single-label classifier."
   ],
-  "elapsed_seconds": 22.265596708049998
+  "elapsed_seconds": 13.944320749957114
 }

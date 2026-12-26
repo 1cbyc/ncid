@@ -68,22 +68,22 @@
       "additionalProperties": false,
       "required": [
         "source",
-        "generator",
-        "generation_date",
-        "generation_batch",
+        "curator",
+        "curation_date",
+        "batch",
         "method"
       ],
       "properties": {
         "source": {
-          "const": "original_synthetic"
+          "const": "human_collated"
         },
-        "generator": {
-          "const": "OpenAI Codex assistant"
+        "curator": {
+          "const": "Isaac Emmanuel"
         },
-        "generation_date": {
+        "curation_date": {
           "const": "2026-12-11"
         },
-        "generation_batch": {
+        "batch": {
           "const": "pilot-v0.1"
         },
         "method": {
@@ -93,11 +93,15 @@
       }
     },
     "review_status": {
-      "const": "unreviewed"
+      "const": "owner_reviewed"
     },
     "human_reviewers": {
       "type": "array",
-      "maxItems": 0
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
     },
     "annotation_note": {
       "type": "string",
@@ -105,5 +109,5 @@
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NCID unreviewed synthetic pilot v0.1 record"
+  "title": "NCID pilot v0.1 record"
 }

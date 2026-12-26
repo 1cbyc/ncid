@@ -1,4 +1,6 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCID v0.2 record",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -8,6 +10,7 @@
     "language_variety",
     "scenario_group",
     "split",
+    "phenomena",
     "provenance",
     "review_status",
     "human_reviewers",
@@ -16,7 +19,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^ncid-[a-zA-Z0-9_+\\-]+$"
+      "pattern": "^ncid-v02-[a-zA-Z0-9_+\\-]+$"
     },
     "text": {
       "type": "string",
@@ -48,7 +51,8 @@
     "language_variety": {
       "enum": [
         "en-NG",
-        "pcm"
+        "pcm",
+        "code_switched"
       ]
     },
     "scenario_group": {
@@ -63,28 +67,54 @@
         "challenge"
       ]
     },
+    "phenomena": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "code_switching",
+          "shorthand",
+          "typo",
+          "negation",
+          "multi_intent",
+          "ambiguous_reference",
+          "price_haggling",
+          "delivery_location",
+          "bulk_order",
+          "payment_channel",
+          "social_greeting"
+        ]
+      },
+      "uniqueItems": true
+    },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
       "required": [
         "source",
-        "generator",
-        "generation_date",
-        "generation_batch",
+        "curator",
+        "curation_date",
+        "batch",
         "method"
       ],
       "properties": {
         "source": {
-          "const": "original_synthetic"
+          "enum": [
+            "human_collated",
+            "ai_draft_unreviewed",
+            "permissioned_real"
+          ]
         },
-        "generator": {
-          "const": "OpenAI Codex assistant"
+        "curator": {
+          "type": "string",
+          "minLength": 1
         },
-        "generation_date": {
-          "const": "2026-12-11"
+        "curation_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
         },
-        "generation_batch": {
-          "const": "pilot-v0.1"
+        "batch": {
+          "type": "string",
+          "minLength": 1
         },
         "method": {
           "type": "string",
@@ -93,17 +123,23 @@
       }
     },
     "review_status": {
-      "const": "unreviewed"
+      "enum": [
+        "unreviewed_draft",
+        "owner_reviewed",
+        "independently_reviewed",
+        "adjudicated"
+      ]
     },
     "human_reviewers": {
       "type": "array",
-      "maxItems": 0
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "annotation_note": {
       "type": "string",
       "minLength": 1
     }
-  },
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "NCID unreviewed synthetic pilot v0.1 record"
+  }
 }

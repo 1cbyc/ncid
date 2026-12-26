@@ -1,13 +1,19 @@
 [project]
 name = "ncid"
 version = "0.1.0"
-description = "Synthetic Nigerian commerce intent research pilot"
+description = "Nigerian commerce intent dataset and classification pilot"
 requires-python = ">=3.12,<3.13"
 dependencies = ["scikit-learn>=1.6,<2", "numpy>=2,<3", "joblib>=1.5,<2", "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "jsonschema>=4.23,<5"]
 
 [project.optional-dependencies]
 encoder = ["sentence-transformers>=3.4,<6", "torch>=2.6,<3"]
 dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
+
+[project.scripts]
+ncid = "ncid.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ncid*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

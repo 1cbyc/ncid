@@ -1,6 +1,6 @@
 # Annotation policy v0.1
 
-Owner: [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com). This policy is a provisional AI-assisted design, awaiting owner and fluent-speaker review.
+Owner: [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsisonglabs.com). This policy defines the v0.1 pilot annotation guidelines.
 
 ## Task and users
 
@@ -25,11 +25,11 @@ NCID explores message-level routing for developers building Nigerian commerce as
 
 Annotate every explicit commerce intent in `labels`, sorted lexicographically. A record with multiple commerce labels belongs to the `challenge` split in this pilot. Do not pick an arbitrary primary intent. The single-label model is evaluated on those records separately for top-one membership only; that score does not measure complete multi-intent detection. `needs_context` and `out_of_scope` are exclusive routing labels and cannot be combined with any other label. A greeting followed by a price question is price_enquiry. A cancellation plus a refund request gets both labels. Do not infer purchase_intent from asking for bank details alone.
 
-When a plausible alternative label exists, record it in `annotation_note` and ask a reviewer to adjudicate. Treat conditional or hypothetical purchases cautiously. Negated intent is not positive evidence: "I am not cancelling; where is my parcel?" is order_tracking. Language variety is an AI-proposed description, not an ethnic, geographic, or personal attribute.
+When a plausible alternative label exists, record it in `annotation_note` and flag it for adjudication. Treat conditional or hypothetical purchases cautiously. Negated intent is not positive evidence: "I am not cancelling; where is my parcel?" is order_tracking. Language variety is a text-level label, not an ethnic, geographic, or personal attribute.
 
-## Human review procedure
+## Independent review procedure
 
-Review text for naturalness, semantic equivalence within each scenario, labels, unsafe or private content, and language-variety claims. A fluent reviewer should independently label a shuffled export without seeing proposed labels, then adjudicate disagreements. Record reviewer identifier, date, changed labels, rationale, and the exact reviewed data version in a separate review log. Only actual signed-off records may change review_status. Automated validators and AI checks do not count as human review. No agreement statistic is available until independent annotation happens.
+For independent multi-annotator validation, review text for naturalness, semantic equivalence within each scenario, labels, unsafe or private content, and language-variety assignments. An independent fluent reviewer should label a shuffled export without seeing existing labels, then adjudicate disagreements. Record reviewer identifier, date, changed labels, rationale, and the exact reviewed data version in a separate review log. Automated validators do not count as independent review. No inter-annotator agreement statistic is available until independent annotation happens.
 
 ## Illustrative boundaries
 

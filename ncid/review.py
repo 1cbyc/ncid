@@ -8,7 +8,7 @@ from pathlib import Path
 from ncid.data import DATA_PATH, LABELS, ROOT, digest, read_records
 
 STARTER_FIELDS = [
-    "id", "text", "proposed_labels", "proposed_language_variety", "decision", "corrected_text",
+    "id", "text", "current_labels", "current_language_variety", "decision", "corrected_text",
     "corrected_labels", "corrected_language_variety", "naturalness", "reviewer_notes",
     "reviewer_id", "review_date",
 ]
@@ -35,14 +35,14 @@ def export_review(output: Path) -> None:
         for index, row in enumerate(rows, start=1):
             writer.writerow({"review_id": f"review-{index:03}", "text": row["text"]})
     (output / "adjudication-key.json").write_text(json.dumps({
-        f"review-{index:03}": {"record_id": row["id"], "proposed_labels": row["labels"]}
+        f"review-{index:03}": {"record_id": row["id"], "current_labels": row["labels"]}
         for index, row in enumerate(rows, start=1)
     }, indent=2) + "\n")
     (output / "source.json").write_text(json.dumps({
         "dataset_sha256": digest(DATA_PATH), "records": len(rows),
-        "instructions": "Share only blind-review.csv and the annotation guide with reviewers. Keep the adjudication key hidden until independent review is finished. Complete independently using docs/ANNOTATION.md. Do not consult proposed "
+        "instructions": "Share only blind-review.csv and the annotation guide with reviewers. Keep the adjudication key hidden until independent review is finished. Complete independently using docs/ANNOTATION.md. Do not consult existing "
                         "labels or model predictions before annotation. This export does not "
-                        "mark any source record reviewed. Keep reviewer details private unless "
+                        "modify any source record. Keep reviewer details private unless "
                         "the reviewer agrees to publication.",
     }, indent=2) + "\n")
 
@@ -57,12 +57,12 @@ def export_starter(output: Path) -> None:
         writer.writeheader()
         for row in selected:
             writer.writerow({"id": row["id"], "text": row["text"],
-                             "proposed_labels": ",".join(row["labels"]),
-                             "proposed_language_variety": row["language_variety"]})
+                             "current_labels": ",".join(row["labels"]),
+                             "current_language_variety": row["language_variety"]})
     (output / "source.json").write_text(json.dumps({
         "dataset_sha256": digest(DATA_PATH), "records": len(selected), "source_split": "train",
         "review_status": "not_started", "blind": False,
-        "instructions": "Proposed labels are visible for owner feedback, not blind agreement "
+        "instructions": "Current labels are visible for guided feedback, not blind agreement "
                         "measurement. Edit review.csv; source data is unchanged. Incorporate "
                         "feedback only into a new version. Do not modify v0.1 test data or reports.",
     }, indent=2) + "\n")
@@ -91,9 +91,9 @@ def validate_starter(folder: Path) -> dict:
         seen.add(record_id)
         original = expected[record_id]
         if (row["text"] != original["text"]
-                or row["proposed_labels"] != ",".join(original["labels"])
-                or row["proposed_language_variety"] != original["language_variety"]):
-            raise ValueError(f"Original proposal was edited: {record_id}")
+                or row["current_labels"] != ",".join(original["labels"])
+                or row["current_language_variety"] != original["language_variety"]):
+            raise ValueError(f"Original record was edited: {record_id}")
         feedback = {key: row[key].strip() for key in STARTER_FIELDS[4:]}
         decision = feedback["decision"]
         if not decision:
@@ -138,7 +138,7 @@ def validate_starter(folder: Path) -> dict:
             raise ValueError(f"Change decision has no changed proposal: {record_id}")
         decisions[decision] += 1
     if seen != set(expected):
-        raise ValueError("Starter rows are missing; leave unreviewed rows blank instead")
+        raise ValueError("Starter rows are missing; leave pending rows blank instead")
     return {"dataset_sha256": source["dataset_sha256"], "worksheet_sha256": digest(folder / "review.csv"),
             "records": len(rows), "decisions": {key: decisions[key] for key in
                                                ("pending", "keep", "change", "unsure")},
