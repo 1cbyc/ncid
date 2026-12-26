@@ -8,11 +8,12 @@ PRIVATE_PARTS = {"operations", "review-work", ".venv", ".venv-core", ".git", "__
 PRIVATE_FILENAMES = {"AGENTS.md", "ROADMAP.md"}
 PUBLIC_DOCUMENTS = (
     "ANNOTATION.md", "DATASET-CARD.md", "LICENSING-PROPOSAL.md", "REVIEW-STARTER.md",
-    "RESULTS.md", "MODEL-CARD.md",
+    "RESULTS.md", "BENCHMARK-v0.2.md", "MODEL-CARD.md",
     "architecture/README.md", "architecture/adr-001-grouped-evaluation.md",
     "architecture/adr-002-public-artifacts.md", "architecture/adr-003-verification-and-release.md",
     "architecture/adr-004-isolated-training-experiments.md",
     "architecture/adr-005-review-workbench-and-edge-demo.md",
+    "architecture/adr-006-v0.2-benchmark-entities-and-dual-domain-edge.md",
 )
 PUBLIC_CODE = (
     "__init__.py", "app.py", "data.py", "evaluate.py", "package_release.py", "predict.py",

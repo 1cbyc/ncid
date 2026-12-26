@@ -1,0 +1,50 @@
+{
+  "records": 408,
+  "scenario_groups": 204,
+  "splits": {
+    "train": 192,
+    "test": 96,
+    "validation": 48,
+    "challenge": 72
+  },
+  "labels": {
+    "price_enquiry": 44,
+    "bargaining": 42,
+    "availability": 48,
+    "product_details": 40,
+    "delivery_enquiry": 50,
+    "purchase_intent": 48,
+    "payment_enquiry": 46,
+    "order_tracking": 36,
+    "cancellation": 34,
+    "refund_request": 40,
+    "needs_context": 28,
+    "out_of_scope": 28
+  },
+  "language_varieties": {
+    "en-NG": 204,
+    "pcm": 188,
+    "code_switched": 16
+  },
+  "phenomena": {
+    "multi_intent": 72,
+    "shorthand": 52,
+    "code_switching": 34,
+    "negation": 18,
+    "delivery_location": 36,
+    "typo": 10,
+    "bulk_order": 10,
+    "price_haggling": 22,
+    "social_greeting": 12,
+    "ambiguous_reference": 12,
+    "payment_channel": 28
+  },
+  "review_status": {
+    "owner_reviewed": 408
+  },
+  "human_reviewed": 408,
+  "cross_split_similarity_warnings": [],
+  "v1_overlap_warnings": [],
+  "notice": "Owner-reviewed by Isaac Emmanuel; independent multi-annotator agreement is still pending.",
+  "dataset_sha256": "7ab2d13dc31f38e7630a7b9d7a2e1bd49e173fcbd3b7f52754e8bcdca4fcaccf"
+}

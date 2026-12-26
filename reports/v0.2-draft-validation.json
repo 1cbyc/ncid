@@ -40,11 +40,11 @@
     "multi_intent": 48
   },
   "review_status": {
-    "unreviewed_draft": 192
+    "owner_reviewed": 192
   },
-  "human_reviewed": 0,
+  "human_reviewed": 192,
   "cross_split_similarity_warnings": [],
   "v1_overlap_warnings": [],
-  "notice": "Unreviewed v0.2 draft candidate pool. Requires human review and independent adjudication before promotion to a published benchmark release.",
-  "dataset_sha256": "2ce1df56ffcf8b9ef70d893937d7c67ddc38fedfb19455a9b5881b3256db2c2c"
+  "notice": "Owner-reviewed by Isaac Emmanuel; independent multi-annotator agreement is still pending.",
+  "dataset_sha256": "cedc4ced7bd52cad86ec333125d0d25de36697f0b5fbddb69290955a78ccd6f2"
 }

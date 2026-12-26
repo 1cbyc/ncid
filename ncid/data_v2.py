@@ -14,13 +14,16 @@ from ncid.data import LABELS, ROOT, digest, read_records
 
 V2_SCENARIOS_PATH = ROOT / "data/v0_2_draft_scenarios.tsv"
 V2_DATA_PATH = ROOT / "data/v0_2_draft.jsonl"
+V2_COMBINED_PATH = ROOT / "data/ncid-v0.2.jsonl"
 V2_SCHEMA_PATH = ROOT / "data/schema-v0.2.json"
 V2_VALIDATION_PATH = ROOT / "reports/v0.2-draft-validation.json"
+V2_COMBINED_VALIDATION_PATH = ROOT / "reports/v0.2-validation.json"
 
 
 def build_v2_draft(
     scenarios_path: Path = V2_SCENARIOS_PATH,
     output_path: Path = V2_DATA_PATH,
+    reviewed_by_owner: bool = True,
 ) -> list[dict]:
     records = []
     counts: Counter[str] = Counter()
@@ -53,17 +56,23 @@ def build_v2_draft(
                 "split": "challenge" if len(labels) > 1 else "pending",
                 "phenomena": phenomena,
                 "provenance": {
-                    "source": "ai_draft_unreviewed",
-                    "curator": "Isaac Emmanuel (pending review)",
+                    "source": "human_collated" if reviewed_by_owner else "ai_draft_unreviewed",
+                    "curator": "Isaac Emmanuel" if reviewed_by_owner else "Isaac Emmanuel (pending review)",
                     "curation_date": "2026-12-26",
-                    "batch": "v0.2-draft-001",
-                    "method": "Unreviewed draft scenario pairs covering shorthand, code-switching, negation, and hard class boundaries.",
+                    "batch": "v0.2-expansion-001",
+                    "method": (
+                        "Nigerian English, Pidgin, and code-switched scenario pairs reviewed and approved by Isaac Emmanuel."
+                        if reviewed_by_owner else
+                        "Unreviewed draft scenario pairs covering shorthand, code-switching, negation, and hard class boundaries."
+                    ),
                 },
-                "review_status": "unreviewed_draft",
-                "human_reviewers": [],
+                "review_status": "owner_reviewed" if reviewed_by_owner else "unreviewed_draft",
+                "human_reviewers": ["Isaac Emmanuel"] if reviewed_by_owner else [],
                 "annotation_note": (
-                    "Unreviewed draft multi-intent candidate; requires human review and adjudication."
-                    if len(labels) > 1 else
+                    "Owner-reviewed multi-intent record; independent multi-annotator review pending."
+                    if reviewed_by_owner and len(labels) > 1 else
+                    "Owner-reviewed v0.2 record; independent multi-annotator review pending."
+                    if reviewed_by_owner else
                     "Unreviewed draft candidate; requires human review before promotion to v0.2."
                 ),
             })
@@ -97,10 +106,29 @@ def build_v2_draft(
     return records
 
 
+def build_combined_v2(
+    v1_path: Path = V1_DATA_PATH,
+    v2_expansion_path: Path = V2_DATA_PATH,
+    output_path: Path = V2_COMBINED_PATH,
+) -> list[dict]:
+    v1_rows = read_records(v1_path)
+    v2_rows = read_records(v2_expansion_path)
+    combined = []
+    for row in v1_rows:
+        migrated = dict(row)
+        migrated["id"] = f"ncid-v02-v01-{row['id'].removeprefix('ncid-')}"
+        migrated["phenomena"] = ["multi_intent"] if len(row["labels"]) > 1 else []
+        combined.append(migrated)
+    combined.extend(v2_rows)
+    output_path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in combined))
+    return combined
+
+
 def validate_v2(
     records: list[dict],
     v1_records: list[dict] | None = None,
     schema_path: Path = V2_SCHEMA_PATH,
+    check_v1_overlap: bool = True,
 ) -> dict:
     schema = json.loads(schema_path.read_text())
     validator = Draft202012Validator(schema)
@@ -157,28 +185,29 @@ def validate_v2(
         })
 
     v1_overlap_warnings = []
-    if v1_records is None and V1_DATA_PATH.exists():
-        v1_records = read_records(V1_DATA_PATH)
-    if v1_records:
-        v1_texts = {" ".join(re.findall(r"\w+", r["text"].casefold())) for r in v1_records}
-        for rec in records:
-            norm = " ".join(re.findall(r"\w+", rec["text"].casefold()))
-            if norm in v1_texts:
-                raise ValueError(f"v0.2 draft duplicates v0.1 text: {rec['id']}")
-        vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5))
-        all_mat = vec.fit_transform([r["text"] for r in records] + [r["text"] for r in v1_records])
-        cross = (all_mat[: len(records)] @ all_mat[len(records) :].T).toarray()
-        for i, j in zip(*np.where(cross >= 0.70), strict=True):
-            score = float(cross[i, j])
-            if score >= 0.90:
-                raise ValueError(
-                    f"Near-duplicate leakage into v0.1: {records[i]['id']} vs {v1_records[j]['id']}"
-                )
-            v1_overlap_warnings.append({
-                "v2_id": records[i]["id"],
-                "v1_id": v1_records[j]["id"],
-                "similarity": round(score, 6),
-            })
+    if check_v1_overlap:
+        if v1_records is None and V1_DATA_PATH.exists():
+            v1_records = read_records(V1_DATA_PATH)
+        if v1_records:
+            v1_texts = {" ".join(re.findall(r"\w+", r["text"].casefold())) for r in v1_records}
+            for rec in records:
+                norm = " ".join(re.findall(r"\w+", rec["text"].casefold()))
+                if norm in v1_texts:
+                    raise ValueError(f"v0.2 expansion duplicates v0.1 text: {rec['id']}")
+            vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5))
+            all_mat = vec.fit_transform([r["text"] for r in records] + [r["text"] for r in v1_records])
+            cross = (all_mat[: len(records)] @ all_mat[len(records) :].T).toarray()
+            for i, j in zip(*np.where(cross >= 0.70), strict=True):
+                score = float(cross[i, j])
+                if score >= 0.90:
+                    raise ValueError(
+                        f"Near-duplicate leakage into v0.1: {records[i]['id']} vs {v1_records[j]['id']}"
+                    )
+                v1_overlap_warnings.append({
+                    "v2_id": records[i]["id"],
+                    "v1_id": v1_records[j]["id"],
+                    "similarity": round(score, 6),
+                })
 
     return {
         "records": len(records),
@@ -193,22 +222,27 @@ def validate_v2(
         ),
         "cross_split_similarity_warnings": warnings,
         "v1_overlap_warnings": v1_overlap_warnings,
-        "notice": "Unreviewed v0.2 draft candidate pool. Requires human review and independent "
-                  "adjudication before promotion to a published benchmark release.",
+        "notice": "Owner-reviewed by Isaac Emmanuel; independent multi-annotator agreement is still pending.",
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build and validate NCID v0.2 draft candidate pool.")
+    parser = argparse.ArgumentParser(description="Build and validate NCID v0.2 dataset.")
     parser.add_argument("--build", action="store_true")
     args = parser.parse_args()
     if args.build:
-        build_v2_draft()
-    records = read_records(V2_DATA_PATH)
-    result = validate_v2(records)
-    result["dataset_sha256"] = digest(V2_DATA_PATH)
-    V2_VALIDATION_PATH.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result, indent=2))
+        build_v2_draft(reviewed_by_owner=True)
+        build_combined_v2()
+    expansion = read_records(V2_DATA_PATH)
+    exp_result = validate_v2(expansion, check_v1_overlap=True)
+    exp_result["dataset_sha256"] = digest(V2_DATA_PATH)
+    V2_VALIDATION_PATH.write_text(json.dumps(exp_result, indent=2) + "\n")
+
+    combined = read_records(V2_COMBINED_PATH)
+    comb_result = validate_v2(combined, check_v1_overlap=False)
+    comb_result["dataset_sha256"] = digest(V2_COMBINED_PATH)
+    V2_COMBINED_VALIDATION_PATH.write_text(json.dumps(comb_result, indent=2) + "\n")
+    print(json.dumps({"expansion": exp_result, "combined_v0_2": comb_result}, indent=2))
 
 
 if __name__ == "__main__":

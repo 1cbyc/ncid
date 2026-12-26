@@ -1,0 +1,1064 @@
+{
+  "dataset": "ncid-v0.2.jsonl",
+  "dataset_sha256": "7ab2d13dc31f38e7630a7b9d7a2e1bd49e173fcbd3b7f52754e8bcdca4fcaccf",
+  "records": 408,
+  "splits": {
+    "train": 192,
+    "validation": 48,
+    "test": 96,
+    "challenge": 72
+  },
+  "selected_by_validation": "tfidf_sgd_log",
+  "validation_macro_f1": {
+    "majority": 0.0128,
+    "tfidf_logreg": 0.4792,
+    "tfidf_cnb": 0.4014,
+    "tfidf_sgd_log": 0.5102,
+    "tfidf_calibrated_svc": 0.4753
+  },
+  "models": {
+    "majority": {
+      "validation_macro_f1": 0.0128,
+      "validation_accuracy": 0.0833,
+      "test_macro_f1": 0.0128,
+      "test_accuracy": 0.0833,
+      "test_ci": {
+        "resamples": 1000,
+        "macro_f1_95ci": [
+          0.0051,
+          0.0212
+        ],
+        "accuracy_95ci": [
+          0.0312,
+          0.1458
+        ]
+      },
+      "test_ece": 0.9167,
+      "test_brier": 1.8333,
+      "per_label": {
+        "availability": {
+          "precision": 0.0833,
+          "recall": 1.0,
+          "f1": 0.1538,
+          "support": 8
+        },
+        "bargaining": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "cancellation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "delivery_enquiry": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "needs_context": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "order_tracking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "out_of_scope": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "payment_enquiry": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "price_enquiry": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "product_details": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "purchase_intent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "refund_request": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        }
+      },
+      "slices": {
+        "by_language": {
+          "code_switched": {
+            "count": 4,
+            "accuracy": 0.25,
+            "macro_f1": 0.0333
+          },
+          "en-NG": {
+            "count": 48,
+            "accuracy": 0.0833,
+            "macro_f1": 0.0128
+          },
+          "pcm": {
+            "count": 44,
+            "accuracy": 0.0682,
+            "macro_f1": 0.0106
+          }
+        },
+        "by_phenomenon": {
+          "ambiguous_reference": {
+            "count": 4,
+            "accuracy": 0.0
+          },
+          "code_switching": {
+            "count": 8,
+            "accuracy": 0.25
+          },
+          "delivery_location": {
+            "count": 8,
+            "accuracy": 0.25
+          },
+          "negation": {
+            "count": 4,
+            "accuracy": 0.0
+          },
+          "payment_channel": {
+            "count": 6,
+            "accuracy": 0.0
+          },
+          "price_haggling": {
+            "count": 4,
+            "accuracy": 0.0
+          },
+          "shorthand": {
+            "count": 10,
+            "accuracy": 0.0
+          },
+          "social_greeting": {
+            "count": 6,
+            "accuracy": 0.0
+          },
+          "typo": {
+            "count": 4,
+            "accuracy": 0.0
+          }
+        }
+      },
+      "risk_coverage": [
+        {
+          "threshold": 0.2,
+          "accepted": 96,
+          "coverage": 1.0,
+          "accuracy": 0.0833
+        },
+        {
+          "threshold": 0.3,
+          "accepted": 96,
+          "coverage": 1.0,
+          "accuracy": 0.0833
+        },
+        {
+          "threshold": 0.4,
+          "accepted": 96,
+          "coverage": 1.0,
+          "accuracy": 0.0833
+        },
+        {
+          "threshold": 0.5,
+          "accepted": 96,
+          "coverage": 1.0,
+          "accuracy": 0.0833
+        },
+        {
+          "threshold": 0.6,
+          "accepted": 96,
+          "coverage": 1.0,
+          "accuracy": 0.0833
+        },
+        {
+          "threshold": 0.7,
+          "accepted": 96,
+          "coverage": 1.0,
+          "accuracy": 0.0833
+        },
+        {
+          "threshold": 0.8,
+          "accepted": 96,
+          "coverage": 1.0,
+          "accuracy": 0.0833
+        }
+      ]
+    },
+    "tfidf_logreg": {
+      "validation_macro_f1": 0.4792,
+      "validation_accuracy": 0.5417,
+      "test_macro_f1": 0.5607,
+      "test_accuracy": 0.5729,
+      "test_ci": {
+        "resamples": 1000,
+        "macro_f1_95ci": [
+          0.4588,
+          0.6346
+        ],
+        "accuracy_95ci": [
+          0.4688,
+          0.6771
+        ]
+      },
+      "test_ece": 0.3943,
+      "test_brier": 0.7838,
+      "per_label": {
+        "availability": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "support": 8
+        },
+        "bargaining": {
+          "precision": 0.3333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "support": 8
+        },
+        "cancellation": {
+          "precision": 0.381,
+          "recall": 1.0,
+          "f1": 0.5517,
+          "support": 8
+        },
+        "delivery_enquiry": {
+          "precision": 0.2857,
+          "recall": 0.25,
+          "f1": 0.2667,
+          "support": 8
+        },
+        "needs_context": {
+          "precision": 0.6,
+          "recall": 0.375,
+          "f1": 0.4615,
+          "support": 8
+        },
+        "order_tracking": {
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1": 0.5714,
+          "support": 8
+        },
+        "out_of_scope": {
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1": 0.5714,
+          "support": 8
+        },
+        "payment_enquiry": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        },
+        "price_enquiry": {
+          "precision": 0.5,
+          "recall": 0.625,
+          "f1": 0.5556,
+          "support": 8
+        },
+        "product_details": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 8
+        },
+        "purchase_intent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "refund_request": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        }
+      },
+      "slices": {
+        "by_language": {
+          "code_switched": {
+            "count": 4,
+            "accuracy": 0.75,
+            "macro_f1": 0.2222
+          },
+          "en-NG": {
+            "count": 48,
+            "accuracy": 0.5208,
+            "macro_f1": 0.481
+          },
+          "pcm": {
+            "count": 44,
+            "accuracy": 0.6136,
+            "macro_f1": 0.6028
+          }
+        },
+        "by_phenomenon": {
+          "ambiguous_reference": {
+            "count": 4,
+            "accuracy": 0.5
+          },
+          "code_switching": {
+            "count": 8,
+            "accuracy": 0.625
+          },
+          "delivery_location": {
+            "count": 8,
+            "accuracy": 0.25
+          },
+          "negation": {
+            "count": 4,
+            "accuracy": 1.0
+          },
+          "payment_channel": {
+            "count": 6,
+            "accuracy": 0.8333
+          },
+          "price_haggling": {
+            "count": 4,
+            "accuracy": 0.5
+          },
+          "shorthand": {
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "social_greeting": {
+            "count": 6,
+            "accuracy": 0.6667
+          },
+          "typo": {
+            "count": 4,
+            "accuracy": 0.75
+          }
+        }
+      },
+      "risk_coverage": [
+        {
+          "threshold": 0.2,
+          "accepted": 28,
+          "coverage": 0.2917,
+          "accuracy": 0.8571
+        },
+        {
+          "threshold": 0.3,
+          "accepted": 2,
+          "coverage": 0.0208,
+          "accuracy": 1.0
+        },
+        {
+          "threshold": 0.4,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.5,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.6,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.7,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.8,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accuracy": null
+        }
+      ],
+      "temperature_scaling": {
+        "temperature": 0.274833,
+        "validation": {
+          "temperature": 0.274833,
+          "before": {
+            "ece": 0.37239,
+            "brier": 0.811271
+          },
+          "after": {
+            "ece": 0.125845,
+            "brier": 0.605459
+          }
+        },
+        "test_ece_after": 0.1205,
+        "test_brier_after": 0.5743,
+        "test_risk_coverage_after": [
+          {
+            "threshold": 0.2,
+            "accepted": 91,
+            "coverage": 0.9479,
+            "accuracy": 0.6044
+          },
+          {
+            "threshold": 0.3,
+            "accepted": 79,
+            "coverage": 0.8229,
+            "accuracy": 0.6329
+          },
+          {
+            "threshold": 0.4,
+            "accepted": 69,
+            "coverage": 0.7188,
+            "accuracy": 0.6522
+          },
+          {
+            "threshold": 0.5,
+            "accepted": 55,
+            "coverage": 0.5729,
+            "accuracy": 0.6727
+          },
+          {
+            "threshold": 0.6,
+            "accepted": 36,
+            "coverage": 0.375,
+            "accuracy": 0.8333
+          },
+          {
+            "threshold": 0.7,
+            "accepted": 28,
+            "coverage": 0.2917,
+            "accuracy": 0.8929
+          },
+          {
+            "threshold": 0.8,
+            "accepted": 21,
+            "coverage": 0.2188,
+            "accuracy": 0.9048
+          }
+        ]
+      }
+    },
+    "tfidf_cnb": {
+      "validation_macro_f1": 0.4014,
+      "validation_accuracy": 0.4583,
+      "test_macro_f1": 0.4843,
+      "test_accuracy": 0.5208,
+      "test_ci": {
+        "resamples": 1000,
+        "macro_f1_95ci": [
+          0.383,
+          0.5572
+        ],
+        "accuracy_95ci": [
+          0.4167,
+          0.625
+        ]
+      },
+      "test_ece": 0.237,
+      "test_brier": 0.7046,
+      "per_label": {
+        "availability": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 8
+        },
+        "bargaining": {
+          "precision": 0.3077,
+          "recall": 0.5,
+          "f1": 0.381,
+          "support": 8
+        },
+        "cancellation": {
+          "precision": 0.5333,
+          "recall": 1.0,
+          "f1": 0.6957,
+          "support": 8
+        },
+        "delivery_enquiry": {
+          "precision": 0.3333,
+          "recall": 0.375,
+          "f1": 0.3529,
+          "support": 8
+        },
+        "needs_context": {
+          "precision": 0.75,
+          "recall": 0.375,
+          "f1": 0.5,
+          "support": 8
+        },
+        "order_tracking": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 8
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 8
+        },
+        "payment_enquiry": {
+          "precision": 0.7778,
+          "recall": 0.875,
+          "f1": 0.8235,
+          "support": 8
+        },
+        "price_enquiry": {
+          "precision": 0.2857,
+          "recall": 0.5,
+          "f1": 0.3636,
+          "support": 8
+        },
+        "product_details": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "purchase_intent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "refund_request": {
+          "precision": 0.7,
+          "recall": 0.875,
+          "f1": 0.7778,
+          "support": 8
+        }
+      },
+      "slices": {
+        "by_language": {
+          "code_switched": {
+            "count": 4,
+            "accuracy": 0.5,
+            "macro_f1": 0.1389
+          },
+          "en-NG": {
+            "count": 48,
+            "accuracy": 0.5,
+            "macro_f1": 0.4506
+          },
+          "pcm": {
+            "count": 44,
+            "accuracy": 0.5455,
+            "macro_f1": 0.4987
+          }
+        },
+        "by_phenomenon": {
+          "ambiguous_reference": {
+            "count": 4,
+            "accuracy": 0.25
+          },
+          "code_switching": {
+            "count": 8,
+            "accuracy": 0.5
+          },
+          "delivery_location": {
+            "count": 8,
+            "accuracy": 0.25
+          },
+          "negation": {
+            "count": 4,
+            "accuracy": 1.0
+          },
+          "payment_channel": {
+            "count": 6,
+            "accuracy": 0.8333
+          },
+          "price_haggling": {
+            "count": 4,
+            "accuracy": 0.5
+          },
+          "shorthand": {
+            "count": 10,
+            "accuracy": 0.7
+          },
+          "social_greeting": {
+            "count": 6,
+            "accuracy": 0.6667
+          },
+          "typo": {
+            "count": 4,
+            "accuracy": 0.25
+          }
+        }
+      },
+      "risk_coverage": [
+        {
+          "threshold": 0.2,
+          "accepted": 65,
+          "coverage": 0.6771,
+          "accuracy": 0.6769
+        },
+        {
+          "threshold": 0.3,
+          "accepted": 37,
+          "coverage": 0.3854,
+          "accuracy": 0.7297
+        },
+        {
+          "threshold": 0.4,
+          "accepted": 18,
+          "coverage": 0.1875,
+          "accuracy": 0.8889
+        },
+        {
+          "threshold": 0.5,
+          "accepted": 11,
+          "coverage": 0.1146,
+          "accuracy": 0.9091
+        },
+        {
+          "threshold": 0.6,
+          "accepted": 4,
+          "coverage": 0.0417,
+          "accuracy": 1.0
+        },
+        {
+          "threshold": 0.7,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.8,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accuracy": null
+        }
+      ]
+    },
+    "tfidf_sgd_log": {
+      "validation_macro_f1": 0.5102,
+      "validation_accuracy": 0.5833,
+      "test_macro_f1": 0.5627,
+      "test_accuracy": 0.5833,
+      "test_ci": {
+        "resamples": 1000,
+        "macro_f1_95ci": [
+          0.4636,
+          0.6407
+        ],
+        "accuracy_95ci": [
+          0.4792,
+          0.6875
+        ]
+      },
+      "test_ece": 0.1048,
+      "test_brier": 0.576,
+      "per_label": {
+        "availability": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        },
+        "bargaining": {
+          "precision": 0.3333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "support": 8
+        },
+        "cancellation": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "support": 8
+        },
+        "delivery_enquiry": {
+          "precision": 0.3333,
+          "recall": 0.25,
+          "f1": 0.2857,
+          "support": 8
+        },
+        "needs_context": {
+          "precision": 0.75,
+          "recall": 0.375,
+          "f1": 0.5,
+          "support": 8
+        },
+        "order_tracking": {
+          "precision": 0.5556,
+          "recall": 0.625,
+          "f1": 0.5882,
+          "support": 8
+        },
+        "out_of_scope": {
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1": 0.5714,
+          "support": 8
+        },
+        "payment_enquiry": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        },
+        "price_enquiry": {
+          "precision": 0.4167,
+          "recall": 0.625,
+          "f1": 0.5,
+          "support": 8
+        },
+        "product_details": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 8
+        },
+        "purchase_intent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        },
+        "refund_request": {
+          "precision": 0.7778,
+          "recall": 0.875,
+          "f1": 0.8235,
+          "support": 8
+        }
+      },
+      "slices": {
+        "by_language": {
+          "code_switched": {
+            "count": 4,
+            "accuracy": 0.75,
+            "macro_f1": 0.2222
+          },
+          "en-NG": {
+            "count": 48,
+            "accuracy": 0.5208,
+            "macro_f1": 0.4735
+          },
+          "pcm": {
+            "count": 44,
+            "accuracy": 0.6364,
+            "macro_f1": 0.6118
+          }
+        },
+        "by_phenomenon": {
+          "ambiguous_reference": {
+            "count": 4,
+            "accuracy": 0.5
+          },
+          "code_switching": {
+            "count": 8,
+            "accuracy": 0.625
+          },
+          "delivery_location": {
+            "count": 8,
+            "accuracy": 0.25
+          },
+          "negation": {
+            "count": 4,
+            "accuracy": 1.0
+          },
+          "payment_channel": {
+            "count": 6,
+            "accuracy": 0.8333
+          },
+          "price_haggling": {
+            "count": 4,
+            "accuracy": 0.5
+          },
+          "shorthand": {
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "social_greeting": {
+            "count": 6,
+            "accuracy": 0.6667
+          },
+          "typo": {
+            "count": 4,
+            "accuracy": 0.75
+          }
+        }
+      },
+      "risk_coverage": [
+        {
+          "threshold": 0.2,
+          "accepted": 92,
+          "coverage": 0.9583,
+          "accuracy": 0.6087
+        },
+        {
+          "threshold": 0.3,
+          "accepted": 79,
+          "coverage": 0.8229,
+          "accuracy": 0.6582
+        },
+        {
+          "threshold": 0.4,
+          "accepted": 72,
+          "coverage": 0.75,
+          "accuracy": 0.6528
+        },
+        {
+          "threshold": 0.5,
+          "accepted": 56,
+          "coverage": 0.5833,
+          "accuracy": 0.7321
+        },
+        {
+          "threshold": 0.6,
+          "accepted": 41,
+          "coverage": 0.4271,
+          "accuracy": 0.7805
+        },
+        {
+          "threshold": 0.7,
+          "accepted": 29,
+          "coverage": 0.3021,
+          "accuracy": 0.8621
+        },
+        {
+          "threshold": 0.8,
+          "accepted": 17,
+          "coverage": 0.1771,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "tfidf_calibrated_svc": {
+      "validation_macro_f1": 0.4753,
+      "validation_accuracy": 0.5417,
+      "test_macro_f1": 0.5943,
+      "test_accuracy": 0.6042,
+      "test_ci": {
+        "resamples": 1000,
+        "macro_f1_95ci": [
+          0.479,
+          0.6795
+        ],
+        "accuracy_95ci": [
+          0.5,
+          0.7083
+        ]
+      },
+      "test_ece": 0.1647,
+      "test_brier": 0.5837,
+      "per_label": {
+        "availability": {
+          "precision": 0.7778,
+          "recall": 0.875,
+          "f1": 0.8235,
+          "support": 8
+        },
+        "bargaining": {
+          "precision": 0.3636,
+          "recall": 0.5,
+          "f1": 0.4211,
+          "support": 8
+        },
+        "cancellation": {
+          "precision": 0.4706,
+          "recall": 1.0,
+          "f1": 0.64,
+          "support": 8
+        },
+        "delivery_enquiry": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 8
+        },
+        "needs_context": {
+          "precision": 0.75,
+          "recall": 0.375,
+          "f1": 0.5,
+          "support": 8
+        },
+        "order_tracking": {
+          "precision": 0.5714,
+          "recall": 0.5,
+          "f1": 0.5333,
+          "support": 8
+        },
+        "out_of_scope": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 8
+        },
+        "payment_enquiry": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        },
+        "price_enquiry": {
+          "precision": 0.4167,
+          "recall": 0.625,
+          "f1": 0.5,
+          "support": 8
+        },
+        "product_details": {
+          "precision": 0.8,
+          "recall": 0.5,
+          "f1": 0.6154,
+          "support": 8
+        },
+        "purchase_intent": {
+          "precision": 0.3333,
+          "recall": 0.125,
+          "f1": 0.1818,
+          "support": 8
+        },
+        "refund_request": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        }
+      },
+      "slices": {
+        "by_language": {
+          "code_switched": {
+            "count": 4,
+            "accuracy": 0.75,
+            "macro_f1": 0.2222
+          },
+          "en-NG": {
+            "count": 48,
+            "accuracy": 0.5625,
+            "macro_f1": 0.5436
+          },
+          "pcm": {
+            "count": 44,
+            "accuracy": 0.6364,
+            "macro_f1": 0.6108
+          }
+        },
+        "by_phenomenon": {
+          "ambiguous_reference": {
+            "count": 4,
+            "accuracy": 0.5
+          },
+          "code_switching": {
+            "count": 8,
+            "accuracy": 0.625
+          },
+          "delivery_location": {
+            "count": 8,
+            "accuracy": 0.25
+          },
+          "negation": {
+            "count": 4,
+            "accuracy": 1.0
+          },
+          "payment_channel": {
+            "count": 6,
+            "accuracy": 0.8333
+          },
+          "price_haggling": {
+            "count": 4,
+            "accuracy": 0.5
+          },
+          "shorthand": {
+            "count": 10,
+            "accuracy": 0.8
+          },
+          "social_greeting": {
+            "count": 6,
+            "accuracy": 0.8333
+          },
+          "typo": {
+            "count": 4,
+            "accuracy": 0.75
+          }
+        }
+      },
+      "risk_coverage": [
+        {
+          "threshold": 0.2,
+          "accepted": 94,
+          "coverage": 0.9792,
+          "accuracy": 0.6064
+        },
+        {
+          "threshold": 0.3,
+          "accepted": 77,
+          "coverage": 0.8021,
+          "accuracy": 0.6623
+        },
+        {
+          "threshold": 0.4,
+          "accepted": 58,
+          "coverage": 0.6042,
+          "accuracy": 0.6897
+        },
+        {
+          "threshold": 0.5,
+          "accepted": 29,
+          "coverage": 0.3021,
+          "accuracy": 0.8621
+        },
+        {
+          "threshold": 0.6,
+          "accepted": 17,
+          "coverage": 0.1771,
+          "accuracy": 0.9412
+        },
+        {
+          "threshold": 0.7,
+          "accepted": 3,
+          "coverage": 0.0312,
+          "accuracy": 1.0
+        },
+        {
+          "threshold": 0.8,
+          "accepted": 0,
+          "coverage": 0.0,
+          "accuracy": null
+        }
+      ]
+    }
+  },
+  "multi_label_challenge": {
+    "threshold": 0.35,
+    "count": 72,
+    "micro_f1": 0.742188,
+    "macro_f1": 0.61718,
+    "exact_match": 0.319444,
+    "hamming_loss": 0.076389
+  },
+  "elapsed_seconds": 12.792,
+  "limitations": [
+    "All 408 v0.2 records are owner-reviewed by Isaac Emmanuel; independent multi-annotator agreement is still pending.",
+    "Lexical models do not capture deep semantic paraphrase as strongly as fine-tuned African-language encoders."
+  ]
+}

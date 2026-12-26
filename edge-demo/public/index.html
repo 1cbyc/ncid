@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f5ec" />
     <meta
       name="description"
-      content="Explore Nigerian English and Nigerian Pidgin buyer-intent classification on the NCID edge demo."
+      content="NCID v0.2: Nigerian English and Nigerian Pidgin buyer-intent classification, multi-intent routing, and entity extraction on the edge."
     />
     <title>NCID · Nigerian commerce, in context</title>
     <link rel="stylesheet" href="/style.css" />
@@ -16,24 +16,42 @@
     <a class="skip" href="#main">Skip to message explorer</a>
     <header>
       <a class="wordmark" href="/" aria-label="NCID home"
-        >NCID<span>Edge explorer / v0.1</span></a
-      ><a href="https://github.com/1cbyc/ncid">Project &amp; methodology ↗</a>
+        >NCID<span>Research playground / v0.2</span></a
+      >
+      <nav class="header-links" aria-label="Project links">
+        <a href="/api/openapi.json">API Spec ↗</a>
+        <a href="https://huggingface.co/datasets/1cbyc/ncid">Dataset ↗</a>
+        <a href="https://github.com/1cbyc/ncid">GitHub ↗</a>
+      </nav>
     </header>
     <main id="main">
       <section class="intro" aria-labelledby="title">
-        <p class="eyebrow">Nigerian Commerce Intent Dataset</p>
+        <p class="eyebrow">Nigerian Commerce Intent Dataset · v0.2</p>
         <h1 id="title">Every message<br />has a <em>context.</em></h1>
         <p class="lead">
-          An open research pilot for buyer-intent classification in Nigerian
-          English and Nigerian Pidgin. Try a message, inspect both single-label
-          and multi-intent readings, and see where the model hesitates.
+          Open benchmark and edge inference engine for Nigerian English,
+          Nigerian Pidgin, and code-switched commerce messages. Inspect
+          calibrated intents, multi-intent tags, and extracted Nigerian commerce
+          entities in real time.
         </p>
         <p class="status">
-          <span aria-hidden="true">●</span> Pilot v0.1 · Lexical Edge Worker ·
-          No message text stored
+          <span aria-hidden="true">●</span> 408 owner-reviewed records ·
+          Cloudflare Workers Edge · Zero message text stored
         </p>
+        <div class="tabs" role="tablist" aria-label="Playground views">
+          <button type="button" role="tab" class="tab active" data-tab="single" aria-selected="true">
+            01 / Message &amp; Entities
+          </button>
+          <button type="button" role="tab" class="tab" data-tab="batch" aria-selected="false">
+            02 / Batch DM Tester
+          </button>
+          <button type="button" role="tab" class="tab" data-tab="benchmark" aria-selected="false">
+            03 / v0.2 Benchmark
+          </button>
+        </div>
       </section>
-      <section class="explorer" aria-labelledby="explorer-title">
+
+      <section id="panel-single" class="explorer" aria-labelledby="explorer-title">
         <div class="input-panel">
           <p class="eyebrow">01 / Message explorer</p>
           <h2 id="explorer-title">What is the buyer asking?</h2>
@@ -46,7 +64,7 @@
               maxlength="500"
               autocomplete="off"
               aria-describedby="privacy count error"
-              placeholder="Try: You fit reduce the money small?…"
+              placeholder="Try: Abeg drop your aza for OPay, I want two cartons delivered to Lekki Phase 1 for 18k…"
             ></textarea>
             <div class="field-meta">
               <span id="privacy"
@@ -56,28 +74,31 @@
             </div>
             <p id="error" class="error" role="alert" hidden></p>
             <button id="submit" type="submit">
-              Explore intent <span aria-hidden="true">↗</span>
+              Explore intent &amp; entities <span aria-hidden="true">↗</span>
             </button>
           </form>
           <div class="examples" aria-label="Example messages">
             <p>Or start here</p>
             <button
               type="button"
-              data-example="You fit reduce the money small?"
+              data-example="Biko make I drop 18k for that leather wristwatch instead of 22k?"
             >
-              A little bargaining</button
+              Code-switched bargaining</button
             ><button
               type="button"
-              data-example="Where is the parcel you dispatched yesterday?"
+              data-example="I no dey cancel o, I just wan know where Surulere rider don reach for order 4812."
             >
-              An order update</button
-            ><button type="button" data-example="That one nko?">
-              Missing context</button
+              Negation + tracking</button
             ><button
               type="button"
-              data-example="Cancel am and return my money."
+              data-example="I dey carry two bottle of the perfume, drop your OPay aza and how much delivery to Lekki Phase 1?"
             >
-              Two intents at once
+              Multi-intent + entities</button
+            ><button
+              type="button"
+              data-example="That second one wey you post for status nko?"
+            >
+              Missing context
             </button>
           </div>
         </div>
@@ -91,14 +112,18 @@
           <p class="eyebrow">02 / Model reading</p>
           <div id="empty">
             <span class="empty-mark" aria-hidden="true">“ ”</span>
-            <h2>A message first.<br />Then a possible meaning.</h2>
+            <h2>A message first.<br />Then meaning &amp; slots.</h2>
             <p>
-              Top calibrated candidates and tentative multi-intent tags will
-              appear here.
+              Calibrated intents, multi-intent tags, and extracted Nigerian
+              commerce entities (amounts, locations, payment channels,
+              quantities) will appear here.
             </p>
           </div>
           <div id="prediction" hidden>
-            <p id="certainty" class="certainty"></p>
+            <div class="reading-head">
+              <p id="certainty" class="certainty"></p>
+              <span id="latency-badge" class="latency-badge"></span>
+            </div>
             <h2 id="predicted-label"></h2>
             <p id="reading-note"></p>
             <ol id="alternatives"></ol>
@@ -106,32 +131,84 @@
               <p class="eyebrow">Multi-intent candidates</p>
               <div id="multi-tags" class="multi-tags"></div>
             </div>
+            <div id="entity-wrap" class="entity-wrap" hidden>
+              <p class="eyebrow">Extracted Nigerian commerce entities</p>
+              <div id="entity-tags" class="entity-tags"></div>
+            </div>
             <p class="fine">
-              Temperature scaling is fitted on 24 validation records only. Treat
-              scores as tentative indicators, not production confidence.
+              Temperature scaling fitted on 48 v0.2 validation records (ECE
+              0.372 -> 0.126). Treat outputs as tentative indicators.
             </p>
           </div>
         </div>
       </section>
+
+      <section id="panel-batch" class="batch-panel" hidden>
+        <div class="batch-grid">
+          <div>
+            <p class="eyebrow">02 / Batch DM tester (up to 25 messages)</p>
+            <h2>Test a whole conversation slice at once.</h2>
+            <form id="batch-form" novalidate>
+              <label for="batch-input">One buyer message per line</label>
+              <textarea
+                id="batch-input"
+                rows="7"
+                placeholder="How much rider dey collect reach Lekki Phase 1?&#10;Abeg drop your aza make I run transfer.&#10;Cancel am and return my money."
+              ></textarea>
+              <div class="batch-actions">
+                <button id="batch-submit" type="submit">Classify batch ↗</button>
+                <button id="batch-sample" type="button" class="secondary-btn">Load sample DMs</button>
+              </div>
+              <p id="batch-error" class="error" role="alert" hidden></p>
+            </form>
+          </div>
+          <div class="batch-results-wrap">
+            <p class="eyebrow" id="batch-meta">Batch results</p>
+            <div id="batch-results" class="batch-results">
+              <p class="fine">Submit 1 to 25 lines to classify in a single edge request.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-benchmark" class="benchmark-panel" hidden>
+        <p class="eyebrow">03 / Measured NCID v0.2 benchmark</p>
+        <h2>408 owner-reviewed records, grouped splits, bootstrap 95% CIs.</h2>
+        <p id="benchmark-lead" class="lead-small">Loading benchmark metrics…</p>
+        <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Val Macro F1</th>
+                <th>Test Macro F1</th>
+                <th>Test Accuracy</th>
+                <th>95% Bootstrap CI (F1)</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-rows"></tbody>
+          </table>
+        </div>
+        <div id="benchmark-cards" class="bench-cards"></div>
+      </section>
+
       <section class="evidence" aria-labelledby="evidence-title">
         <div>
-          <p class="eyebrow">03 / Read the evidence</p>
+          <p class="eyebrow">04 / Provenance &amp; API</p>
           <h2 id="evidence-title">
-            A starting point,<br />with limits in view.
+            Transparent metrics,<br />open edge endpoints.
           </h2>
         </div>
         <div>
-          <p id="summary">Loading pilot measurements…</p>
+          <p id="summary">Loading v0.2 measurements…</p>
           <p>
-            Collated and reviewed by Isaac Emmanuel. Related scenario pairs stay
-            in the same split, though the v0.1 pilot is small (48 held-out test
-            messages) and independent multi-annotator agreement has not been
-            measured yet.
+            All 408 v0.2 records are collated and reviewed by Isaac Emmanuel;
+            independent multi-annotator agreement is still pending. Paired
+            scenario groups never cross splits.
           </p>
-          <p>
-            Inputs are classified directly on Cloudflare Workers with zero
-            database storage. Message text is never logged or saved.
-          </p>
+          <pre class="curl-box"><code>curl -s -X POST https://ncid.nsisonglabs.com/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Abeg drop your aza for OPay, two packs to Lekki for 18k"}'</code></pre>
         </div>
       </section>
     </main>
@@ -139,7 +216,7 @@
       <span
         >Created by <a href="https://nsisong.com">Isaac Emmanuel</a> of
         <a href="https://nsisonglabs.com">Nsisong Labs</a></span
-      ><span>Nigerian English / Nigerian Pidgin · Pilot v0.1</span>
+      ><span>Live on ncid.nsisonglabs.com &amp; ncid.nsisong.com · v0.2</span>
     </footer>
   </body>
 </html>

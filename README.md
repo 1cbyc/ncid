@@ -4,9 +4,12 @@ Created by [Isaac Emmanuel](https://nsisong.com) of [Nsisong Labs](https://nsiso
 
 ## Current status
 
-A **216-message pilot dataset** collated by [Isaac Emmanuel](https://nsisong.com) is implemented, with a schema, annotation policy, group-separated splits, reproducible evaluation, and a local interactive demo. All 216 records were collated and reviewed by the creator; independent multi-annotator review is still pending.
+NCID now includes both the archived **v0.1 pilot (216 records)** and the expanded **v0.2 owner-reviewed corpus (408 records, 204 grouped scenarios)** covering Nigerian English (`en-NG`), Nigerian Pidgin (`pcm`), and code-switched commerce messages, with multi-model benchmarking, temperature scaling, multi-intent routing, Nigerian commerce entity extraction, an IAA/review workbench, and a live Cloudflare Workers edge playground. All 408 records are collated and reviewed by [Isaac Emmanuel](https://nsisong.com); independent multi-annotator agreement (IAA) is still pending.
 
-The [dataset is published on Hugging Face](https://huggingface.co/datasets/1cbyc/ncid). The demo is verified locally but is not hosted yet. See [verification](docs/architecture/adr-003-verification-and-release.md) for what was actually tested and current publication blockers.
+- **Live Edge Playground & API:** https://ncid.nsisonglabs.com and https://ncid.nsisong.com (OpenAPI spec at `/api/openapi.json`)
+- **Dataset on Hugging Face:** https://huggingface.co/datasets/1cbyc/ncid
+- **v0.2 Benchmark Report:** [docs/BENCHMARK-v0.2.md](docs/BENCHMARK-v0.2.md) and [reports/v0.2-benchmark.json](reports/v0.2-benchmark.json)
+- **Verification & ADRs:** [docs/architecture/README.md](docs/architecture/README.md)
 
 ## Start here
 

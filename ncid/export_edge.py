@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from ncid.data import DATA_PATH, ROOT, digest, read_records
+from ncid.data_v2 import V2_COMBINED_PATH
 from ncid.evaluate import lexical_model
 from ncid.modeling import MultiLabelIntentClassifier, TemperatureScaler
 
@@ -110,8 +111,10 @@ def predict_from_edge_bundle(bundle: dict, text: str) -> dict:
     }
 
 
-def export_edge_bundle(output_path: Path) -> dict:
-    records = read_records(DATA_PATH)
+def export_edge_bundle(output_path: Path, dataset_path: Path = DATA_PATH) -> dict:
+    records = read_records(dataset_path)
+    is_v2 = dataset_path.name == V2_COMBINED_PATH.name
+    model_tag = "tfidf-edge-v0.2" if is_v2 else "tfidf-edge-v0.1"
     train = [r for r in records if r["split"] == "train"]
     val = [r for r in records if r["split"] == "validation"]
     challenge = [r for r in records if r["split"] == "challenge"]
@@ -152,9 +155,17 @@ def export_edge_bundle(output_path: Path) -> dict:
     multi_intercept = [round(float(est.intercept_[0]), 7) for est in multi_clf.estimators_]
 
     bundle = {
-        "schema_version": 1,
-        "model": "tfidf-edge-v0.1",
-        "dataset_sha256": digest(DATA_PATH),
+        "schema_version": 2,
+        "model": model_tag,
+        "dataset": dataset_path.name,
+        "dataset_sha256": digest(dataset_path),
+        "records": len(records),
+        "splits": {
+            "train": len(train),
+            "validation": len(val),
+            "test": sum(1 for r in records if r["split"] == "test"),
+            "challenge": len(challenge),
+        },
         "classes": classes,
         "word": {
             "vocab": {k: int(v) for k, v in sorted(word_vec.vocabulary_.items())},
@@ -175,8 +186,11 @@ def export_edge_bundle(output_path: Path) -> dict:
             "intercept": multi_intercept,
             "challenge_metrics": multi_challenge_metrics,
         },
-        "notice": "NCID v0.1 lexical edge model exported from owner-reviewed pilot data. "
-                  "Temperature scaling fitted on 24 validation messages only; treat outputs as tentative.",
+        "notice": (
+            f"NCID {'v0.2' if is_v2 else 'v0.1'} lexical edge model exported from "
+            f"{len(records)} owner-reviewed records. Temperature scaling fitted on "
+            f"{len(val)} validation messages only; independent multi-annotator review is pending."
+        ),
     }
 
     for sample_text in val_texts[:8]:
@@ -219,9 +233,10 @@ def export_onnx(output_path: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Export NCID lexical model for edge Workers or ONNX.")
     parser.add_argument("--output", type=Path, default=ROOT / "edge-demo/src/model-weights.json")
+    parser.add_argument("--dataset", type=Path, default=V2_COMBINED_PATH)
     parser.add_argument("--onnx", type=Path, default=None)
     args = parser.parse_args()
-    summary = export_edge_bundle(args.output)
+    summary = export_edge_bundle(args.output, dataset_path=args.dataset)
     if args.onnx:
         summary["onnx"] = export_onnx(args.onnx)
     print(json.dumps(summary, indent=2))
