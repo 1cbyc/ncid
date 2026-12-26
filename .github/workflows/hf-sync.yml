@@ -1,0 +1,33 @@
+name: Sync dataset to Hugging Face
+on:
+  push:
+    branches:
+      - '1cbyc/hf-dataset-*'
+    tags:
+      - 'dataset-v*'
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Dataset branch to push to Hugging Face main'
+        required: true
+        default: '1cbyc/hf-dataset-v0.2'
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push dataset branch and tag to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TARGET_BRANCH: ${{ github.event.inputs.branch || github.ref_name }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "HF_TOKEN secret is not configured. Add HF_TOKEN in repo Settings > Secrets > Actions."
+            exit 1
+          fi
+          git push --force "https://1cbyc:${HF_TOKEN}@huggingface.co/datasets/1cbyc/ncid.git" "HEAD:refs/heads/main"
+          if [[ "${GITHUB_REF}" == refs/tags/dataset-v* ]]; then
+            git push "https://1cbyc:${HF_TOKEN}@huggingface.co/datasets/1cbyc/ncid.git" "${GITHUB_REF}"
+          fi

@@ -7,7 +7,7 @@ from ncid.data import ROOT
 PRIVATE_PARTS = {"operations", "review-work", ".venv", ".venv-core", ".git", "__pycache__", "node_modules", ".wrangler"}
 PRIVATE_FILENAMES = {"AGENTS.md", "ROADMAP.md"}
 PUBLIC_DOCUMENTS = (
-    "ANNOTATION.md", "DATASET-CARD.md", "LICENSING-PROPOSAL.md", "REVIEW-STARTER.md",
+    "ANNOTATION.md", "DATASET-CARD.md", "DATASET-CARD-v0.2.md", "LICENSING-PROPOSAL.md", "REVIEW-STARTER.md",
     "RESULTS.md", "BENCHMARK-v0.2.md", "MODEL-CARD.md",
     "architecture/README.md", "architecture/adr-001-grouped-evaluation.md",
     "architecture/adr-002-public-artifacts.md", "architecture/adr-003-verification-and-release.md",
