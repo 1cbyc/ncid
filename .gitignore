@@ -7,6 +7,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 node_modules/
+.wrangler/
 artifacts/
 .pytest_cache/
 .ruff_cache/

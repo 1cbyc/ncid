@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ec" />
+    <meta
+      name="description"
+      content="Explore Nigerian English and Nigerian Pidgin buyer-intent classification on the NCID edge demo."
+    />
+    <title>NCID · Nigerian commerce, in context</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to message explorer</a>
+    <header>
+      <a class="wordmark" href="/" aria-label="NCID home"
+        >NCID<span>Edge explorer / v0.1</span></a
+      ><a href="https://github.com/1cbyc/ncid">Project &amp; methodology ↗</a>
+    </header>
+    <main id="main">
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">Nigerian Commerce Intent Dataset</p>
+        <h1 id="title">Every message<br />has a <em>context.</em></h1>
+        <p class="lead">
+          An open research pilot for buyer-intent classification in Nigerian
+          English and Nigerian Pidgin. Try a message, inspect both single-label
+          and multi-intent readings, and see where the model hesitates.
+        </p>
+        <p class="status">
+          <span aria-hidden="true">●</span> Pilot v0.1 · Lexical Edge Worker ·
+          No message text stored
+        </p>
+      </section>
+      <section class="explorer" aria-labelledby="explorer-title">
+        <div class="input-panel">
+          <p class="eyebrow">01 / Message explorer</p>
+          <h2 id="explorer-title">What is the buyer asking?</h2>
+          <form id="message-form" novalidate>
+            <label for="message">Buyer message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              maxlength="500"
+              autocomplete="off"
+              aria-describedby="privacy count error"
+              placeholder="Try: You fit reduce the money small?…"
+            ></textarea>
+            <div class="field-meta">
+              <span id="privacy"
+                >Use a sample message. Do not enter personal or customer
+                data.</span
+              ><span id="count">0 / 500</span>
+            </div>
+            <p id="error" class="error" role="alert" hidden></p>
+            <button id="submit" type="submit">
+              Explore intent <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <div class="examples" aria-label="Example messages">
+            <p>Or start here</p>
+            <button
+              type="button"
+              data-example="You fit reduce the money small?"
+            >
+              A little bargaining</button
+            ><button
+              type="button"
+              data-example="Where is the parcel you dispatched yesterday?"
+            >
+              An order update</button
+            ><button type="button" data-example="That one nko?">
+              Missing context</button
+            ><button
+              type="button"
+              data-example="Cancel am and return my money."
+            >
+              Two intents at once
+            </button>
+          </div>
+        </div>
+        <div
+          class="result-panel"
+          aria-live="polite"
+          aria-atomic="true"
+          aria-busy="false"
+          id="result"
+        >
+          <p class="eyebrow">02 / Model reading</p>
+          <div id="empty">
+            <span class="empty-mark" aria-hidden="true">“ ”</span>
+            <h2>A message first.<br />Then a possible meaning.</h2>
+            <p>
+              Top calibrated candidates and tentative multi-intent tags will
+              appear here.
+            </p>
+          </div>
+          <div id="prediction" hidden>
+            <p id="certainty" class="certainty"></p>
+            <h2 id="predicted-label"></h2>
+            <p id="reading-note"></p>
+            <ol id="alternatives"></ol>
+            <div id="multi-wrap" class="multi-wrap" hidden>
+              <p class="eyebrow">Multi-intent candidates</p>
+              <div id="multi-tags" class="multi-tags"></div>
+            </div>
+            <p class="fine">
+              Temperature scaling is fitted on 24 validation records only. Treat
+              scores as tentative indicators, not production confidence.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="evidence" aria-labelledby="evidence-title">
+        <div>
+          <p class="eyebrow">03 / Read the evidence</p>
+          <h2 id="evidence-title">
+            A starting point,<br />with limits in view.
+          </h2>
+        </div>
+        <div>
+          <p id="summary">Loading pilot measurements…</p>
+          <p>
+            Collated and reviewed by Isaac Emmanuel. Related scenario pairs stay
+            in the same split, though the v0.1 pilot is small (48 held-out test
+            messages) and independent multi-annotator agreement has not been
+            measured yet.
+          </p>
+          <p>
+            Inputs are classified directly on Cloudflare Workers with zero
+            database storage. Message text is never logged or saved.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Created by <a href="https://nsisong.com">Isaac Emmanuel</a> of
+        <a href="https://nsisonglabs.com">Nsisong Labs</a></span
+      ><span>Nigerian English / Nigerian Pidgin · Pilot v0.1</span>
+    </footer>
+  </body>
+</html>

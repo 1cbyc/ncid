@@ -1,0 +1,50 @@
+{
+  "records": 192,
+  "scenario_groups": 96,
+  "splits": {
+    "train": 72,
+    "test": 48,
+    "validation": 24,
+    "challenge": 48
+  },
+  "labels": {
+    "availability": 26,
+    "bargaining": 22,
+    "cancellation": 16,
+    "delivery_enquiry": 28,
+    "needs_context": 12,
+    "order_tracking": 16,
+    "out_of_scope": 12,
+    "payment_enquiry": 24,
+    "price_enquiry": 24,
+    "product_details": 20,
+    "purchase_intent": 26,
+    "refund_request": 18
+  },
+  "language_varieties": {
+    "en-NG": 96,
+    "code_switched": 16,
+    "pcm": 80
+  },
+  "phenomena": {
+    "shorthand": 52,
+    "code_switching": 34,
+    "negation": 18,
+    "delivery_location": 36,
+    "typo": 10,
+    "bulk_order": 10,
+    "price_haggling": 22,
+    "social_greeting": 12,
+    "ambiguous_reference": 12,
+    "payment_channel": 28,
+    "multi_intent": 48
+  },
+  "review_status": {
+    "unreviewed_draft": 192
+  },
+  "human_reviewed": 0,
+  "cross_split_similarity_warnings": [],
+  "v1_overlap_warnings": [],
+  "notice": "Unreviewed v0.2 draft candidate pool. Requires human review and independent adjudication before promotion to a published benchmark release.",
+  "dataset_sha256": "2ce1df56ffcf8b9ef70d893937d7c67ddc38fedfb19455a9b5881b3256db2c2c"
+}

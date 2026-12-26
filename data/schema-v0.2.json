@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCID v0.2 record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "text",
+    "labels",
+    "language_variety",
+    "scenario_group",
+    "split",
+    "phenomena",
+    "provenance",
+    "review_status",
+    "human_reviewers",
+    "annotation_note"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ncid-v02-[a-zA-Z0-9_+\\-]+$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S"
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "availability",
+          "bargaining",
+          "cancellation",
+          "delivery_enquiry",
+          "needs_context",
+          "order_tracking",
+          "out_of_scope",
+          "payment_enquiry",
+          "price_enquiry",
+          "product_details",
+          "purchase_intent",
+          "refund_request"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "language_variety": {
+      "enum": [
+        "en-NG",
+        "pcm",
+        "code_switched"
+      ]
+    },
+    "scenario_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test",
+        "challenge"
+      ]
+    },
+    "phenomena": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "code_switching",
+          "shorthand",
+          "typo",
+          "negation",
+          "multi_intent",
+          "ambiguous_reference",
+          "price_haggling",
+          "delivery_location",
+          "bulk_order",
+          "payment_channel",
+          "social_greeting"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "curator",
+        "curation_date",
+        "batch",
+        "method"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "human_collated",
+            "ai_draft_unreviewed",
+            "permissioned_real"
+          ]
+        },
+        "curator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "curation_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "batch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed_draft",
+        "owner_reviewed",
+        "independently_reviewed",
+        "adjudicated"
+      ]
+    },
+    "human_reviewers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "annotation_note": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
